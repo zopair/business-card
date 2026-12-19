@@ -692,6 +692,7 @@
   });
 
   document.getElementById('vcardBtn').addEventListener('click', saveVCard);
+
   document.getElementById('copyBtn').addEventListener('click', function () {
     var btn = this;
     var reset = null;
@@ -722,24 +723,6 @@
       else { fallback(); }
     } else {
       fallback();
-    }
-  });
-
-  paintThemeLabel();
-    drawQr(document.getElementById('qr'), CARD_URL);
-  });
-
-  document.getElementById('vcardBtn').addEventListener('click', saveVCard);
-  document.getElementById('copyBtn').addEventListener('click', function () {
-    var btn = this;
-    function done(ok) {
-      btn.textContent = ok ? 'Link copied' : 'Copy failed';
-      setTimeout(function () { btn.textContent = 'Copy link'; }, 1800);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(CARD_URL).then(function () { done(true); }, function () { done(false); });
-    } else {
-      done(false);
     }
   });
 
