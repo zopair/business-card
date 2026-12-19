@@ -701,7 +701,14 @@
       clearTimeout(reset);
       reset = setTimeout(function () { btn.textContent = 'Copy link'; }, 2000);
     }
-    function fallback() {
+    var settled = false;
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      done(ok);
+    }
+    function fallbackNow() {
+      if (settled) return;
       try {
         var ta = document.createElement('textarea');
         ta.value = CARD_URL;
@@ -712,17 +719,18 @@
         ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        done(!!ok);
+        finish(!!ok);
       } catch (err) {
-        done(false);
+        finish(false);
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       var p = navigator.clipboard.writeText(CARD_URL);
-      if (p && typeof p.then === 'function') { p.then(function () { done(true); }, fallback); }
-      else { fallback(); }
+      if (p && typeof p.then === 'function') { p.then(function () { finish(true); }, fallbackNow); }
+      else { fallbackNow(); }
+      setTimeout(fallbackNow, 800);
     } else {
-      fallback();
+      fallbackNow();
     }
   });
 
