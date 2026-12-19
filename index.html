@@ -1622,6 +1622,12 @@
     }
 
     @media (max-width: 740px) {
+      .brand { flex: 1 1 auto; overflow: hidden; }
+      .brand-meta { overflow: hidden; }
+      .status-pill { font-size: 0.6rem; max-width: 100%; overflow: hidden; }
+      .topbar { padding: 8px 10px; gap: 8px; }
+      .icon-btn { height: 32px; padding: 0 9px; }
+
       .hero {
         padding: 24px 20px;
       }
@@ -1661,6 +1667,12 @@
       .btn-text-hide-sm {
         display: none;
       }
+    }
+
+    @media (max-width: 600px) {
+      .status-pill > span[data-i18n="statusText"] { display: none; }
+      .status-pill::after { content: "Available"; }
+      html[dir="rtl"] .status-pill::after { content: "متاح"; }
     }
 
     @media print {
