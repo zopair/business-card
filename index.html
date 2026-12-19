@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aly Zopair - Software developer</title>
+<meta name="description" content="Aly Zopair, independent software developer in Ismailia, Egypt. Custom systems, automation and offline single-file tools.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Aly Zopair - Software developer">
+<meta property="og:description" content="Custom systems, automation and offline tools. Single files that run with no server and no subscription.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181f'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --surface-2: #f0f1ee;
+    --ink: #15181d;
+    --ink-2: #3c424d;
+    --muted: #626a77;
+    --line: #e0e2e0;
+    --accent: #1d4ed8;
+    --accent-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .05);
+    --radius: 14px;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] {
+      --bg: #0e1116;
+      --surface: #151a21;
+      --surface-2: #1b2129;
+      --ink: #e9ecf1;
+      --ink-2: #c3cad4;
+      --muted: #98a1af;
+      --line: #252c36;
+      --accent: #8ab0ff;
+      --accent-ink: #0e1116;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  html[data-theme="dark"] {
+    --bg: #0e1116;
+    --surface: #151a21;
+    --surface-2: #1b2129;
+    --ink: #e9ecf1;
+    --ink-2: #c3cad4;
+    --muted: #98a1af;
+    --line: #252c36;
+    --accent: #8ab0ff;
+    --accent-ink: #0e1116;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  html[data-theme="light"] {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --surface-2: #f0f1ee;
+    --ink: #15181d;
+    --ink-2: #3c424d;
+    --muted: #626a77;
+    --line: #e0e2e0;
+    --accent: #1d4ed8;
+    --accent-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .05);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 20px 18px 56px; }
+
+  /* Header */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 12px; letter-spacing: .04em; }
+  .theme-btn { appearance: none; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .theme-btn:hover { color: var(--ink); }
+
+  header.hero { padding: 4px 0 6px; }
+  h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 10px; font-weight: 700; }
+  .role { font-size: clamp(16px, 3.6vw, 19px); color: var(--ink-2); margin: 0 0 14px; font-weight: 500; }
+  .pitch { font-size: 16px; color: var(--muted); margin: 0; max-width: 60ch; }
+
+  /* Contact strip */
+  .contact { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; font-size: 13.5px; color: var(--ink-2); }
+  .chip a { color: inherit; }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  /* Sections */
+  section { margin-top: 34px; }
+  h2 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+
+  .links { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .links { grid-template-columns: 1fr 1fr; } }
+  .link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+  .link:hover { text-decoration: none; border-color: var(--accent); }
+  .link .k { font-size: 14.5px; font-weight: 600; }
+  .link .v { font-size: 12.5px; color: var(--muted); display: block; margin-top: 1px; }
+  .link .arrow { color: var(--muted); font-size: 15px; flex: none; }
+  .link:hover .arrow { color: var(--accent); }
+
+  .link.feature { padding: 16px; }
+  .link.feature .k { font-size: 16px; }
+  .link.static:hover { border-color: var(--line); }
+  .work { display: grid; gap: 10px; }
+  .item { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .item h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; }
+  .item h3 a { color: var(--ink); }
+  .item h3 a:hover { color: var(--accent); }
+  .item p { margin: 0; color: var(--muted); font-size: 14px; }
+  .item .meta { margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
+  .item .meta a { color: var(--accent); }
+
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .group + .group { margin-top: 10px; }
+  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .group-head h3 { margin: 0; font-size: 15.5px; font-weight: 650; }
+  .price { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .tools { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  @media (min-width: 600px) { .tools { grid-template-columns: 1fr 1fr; } }
+  .tool { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--surface-2); border-radius: 9px; font-size: 13.5px; color: var(--ink-2); }
+  .tool:hover { text-decoration: none; color: var(--ink); background: var(--line); }
+  .tool .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); flex: none; }
+  .rows { display: grid; gap: 2px; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .row:last-child { border-bottom: 0; }
+  .row a { color: var(--ink); }
+  .row a:hover { color: var(--accent); }
+  .row .p { font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex: none; }
+
+  /* Card block */
+  .cardblock { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+  @media (min-width: 560px) { .cardblock { grid-template-columns: auto 1fr; gap: 22px; } }
+  .qrbox { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #qr { width: 148px; height: 148px; image-rendering: pixelated; border-radius: 8px; background: #fff; padding: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+  .qrbox small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .cardtext h3 { margin: 0 0 6px; font-size: 16px; }
+  .cardtext p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .btn { appearance: none; border: 0; background: var(--ink); color: var(--bg); font: inherit; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { opacity: .9; }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
+  footer .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --shadow: none; }
+    .topbar, .theme-btn, .btnrow { display: none; }
+    .wrap { max-width: none; padding: 0; }
+    a { color: #000; }
+    .cardblock { box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><span class="mark">AZ</span><span>Independent software developer</span></div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span id="themeIcon">◐</span><span id="themeLabel">Theme</span></button>
+  </div>
+
+  <header class="hero">
+    <h1>Aly Zopair</h1>
+    <p class="role">Software developer - custom systems, automation and offline tools</p>
+    <p class="pitch">I build complete working systems as single files that run with no server and no subscription: one HTML file, opened on any machine, offline, with the data never leaving it.</p>
+    <div class="contact">
+      <span class="chip"><span class="dot"></span><a href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a></span>
+      <span class="chip"><span class="dot"></span><a href="tel:+201278310493">+20 127 831 0493</a></span>
+      <span class="chip"><span class="dot"></span>Ismailia, Egypt</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <div class="work">
+
+      <article class="item">
+        <h3><a href="https://github.com/zopair/zero-server-microtools">Zero-Server Micro-Tools</a></h3>
+        <p>Thirty small business tools, each one a single HTML file: no build step, no backend, no network request, no telemetry. Built and tested, 373 unit tests plus a rendered check in headless Chrome.</p>
+        <div class="meta"><span>HTML</span><span>30 tools tested</span><a href="https://github.com/zopair/zero-server-microtools">Source</a></div>
+      </article>
+
+      <article class="item">
+        <h3><a href="https://zopair.github.io/hotel-pms-demo/">Hotel PMS demo</a></h3>
+        <p>A working hotel front desk in one file: check-in and check-out, direct bookings, room moves, an auto-generated confirmation voucher, night audit, and 17 management reports with line-by-line tax breakdown, in Arabic and English.</p>
+        <div class="meta"><span>HTML</span><span>Live demo</span><a href="https://zopair.github.io/hotel-pms-demo/">Open</a><a href="https://github.com/zopair/hotel-pms-demo">Source</a></div>
+      </article>
+
+      <article class="item">
+        <h3><a href="https://github.com/zopair/Egypt-Industrial-Gaps-Research">Egypt industrial gaps research</a></h3>
+        <p>An evidence base on Egypt's import dependence, substitution capacity and export opportunity: 39,153 rows of UN Comtrade data for 2020-2024, every figure carrying its source id, reference year and confidence level, feeding a policy paper.</p>
+        <div class="meta"><span>Python</span><span>Research</span><a href="https://github.com/zopair/Egypt-Industrial-Gaps-Research">Source</a></div>
+      </article>
+
+      <article class="item">
+        <h3><a href="https://zopair.github.io/AEGIS-Evidence/">AEGIS-Evidence</a></h3>
+        <p>Cryptographic execution receipts for AI agents: every tool call emits an ECDSA P-256 signed receipt, the receipts hash-chain, and one altered character breaks verification at that exact step. Open spec, zero dependencies, live verifier.</p>
+        <div class="meta"><span>JavaScript</span><span>MIT</span><a href="https://zopair.github.io/AEGIS-Evidence/">Verifier</a><a href="https://github.com/zopair/AEGIS-Evidence">Source</a></div>
+      </article>
+
+      <article class="item">
+        <h3><a href="https://github.com/zopair/ZForge">ZForge</a></h3>
+        <p>An engineering platform that turns a plain request into a reviewable plan, runs bounded work in a workspace, and returns an inspectable result, using GitHub Actions as the runner so it needs no paid API or always-on server.</p>
+        <div class="meta"><span>JavaScript / Node</span><span>Proof of concept</span><a href="https://zopair.github.io/ZForge/">Demo</a><a href="https://github.com/zopair/ZForge">Source</a></div>
+      </article>
+
+      <article class="item">
+        <h3><a href="https://zopair.github.io/Zubair-Engineering-Lab/">Zubair Engineering Lab</a></h3>
+        <p>A portfolio control plane: eight reproducible work samples with source, synthetic fixtures and acceptance tests, plus a capability map that separates proven, partly proven and untested work.</p>
+        <div class="meta"><span>Python</span><span>8 work samples</span><a href="https://zopair.github.io/Zubair-Engineering-Lab/">Open</a><a href="https://github.com/zopair/Zubair-Engineering-Lab">Source</a></div>
+      </article>
+
+      <article class="item">
+        <h3><a href="https://github.com/zopair/arabic-excel-systems">Arabic Excel systems</a></h3>
+        <p>Five complete Arabic right-to-left Excel systems for local businesses: school administration, attendance, payroll, sales and inventory, generated with openpyxl, with KPI dashboards and formulas re-checked by LibreOffice in CI.</p>
+        <div class="meta"><span>Python / Excel</span><span>5 systems</span><a href="https://github.com/zopair/arabic-excel-systems">Source</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="products-h">
+    <h2 id="products-h">Products</h2>
+
+    <div class="group">
+      <div class="group-head">
+        <h3>Zero-server micro-tools</h3>
+        <span class="price">$39 each</span>
+      </div>
+      <div class="tools">
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-pii-redactor"><span class="tag">01</span>Redact - offline PII redactor</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-crm-dedupe"><span class="tag">02</span>Dupe - CRM duplicate finder</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-vector-db-sizing"><span class="tag">03</span>Vector - vector database sizing and cost</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-offboarding-checklist"><span class="tag">04</span>Exit - offboarding access revocation checklist</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-meeting-actions"><span class="tag">05</span>Actions - meeting notes to action items</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-k8s-yaml-lint"><span class="tag">06</span>Manifest - Kubernetes YAML security linter</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-cloud-waste"><span class="tag">07</span>Idle - cloud waste finder</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-invoice-po-check"><span class="tag">08</span>Match - invoice and purchase order checker</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-schema-drift"><span class="tag">09</span>Drift - schema drift detector</a>
+        <a class="tool" href="https://zopair.gumroad.com/l/zopair-saas-sprawl-audit"><span class="tag">10</span>Sprawl - SaaS subscription audit</a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <h3>Other products</h3>
+        <span class="price">Gumroad</span>
+      </div>
+      <div class="rows">
+        <div class="row"><a href="https://zopair.gumroad.com/l/digital-shield">ZOPAIR Digital Shield: offline file encryptor</a><span class="p">$100</span></div>
+        <div class="row"><a href="https://zopair.gumroad.com/l/pufmfd">Separate Ledgers: budget and profit pack</a><span class="p">$100</span></div>
+        <div class="row"><a href="https://zopair.gumroad.com/l/mizan-en">Mizan sales analyzer (English edition)</a><span class="p">$100</span></div>
+        <div class="row"><a href="https://zopair.gumroad.com/l/jumwtt">ميزان - نظام تحليل أرباح المتاجر</a><span class="p">$100</span></div>
+        <div class="row"><a href="https://zopair.gumroad.com/l/aegis-evidence-enterprise">AEGIS Evidence - enterprise audit and governance pack</a><span class="p">$149</span></div>
+        <div class="row"><a href="https://zopair.gumroad.com/l/aegis-evidence-starter">AEGIS Evidence - starter compliance pack</a><span class="p">$29</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="portfolio-h">
+    <h2 id="portfolio-h">Portfolio site</h2>
+    <a class="link feature" href="https://sites.google.com/view/alyzopair-portfolio">
+      <span><span class="k">Portfolio and work gallery</span><span class="v">sites.google.com/view/alyzopair-portfolio</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="contact-h">
+    <h2 id="contact-h">Reach me</h2>
+    <div class="links">
+      <a class="link" href="https://wa.me/201278310493?text=Hi%20Aly%2C%20I%20found%20your%20business%20card%20and%20would%20like%20to%20talk%20about%20a%20project.">
+        <span><span class="k">WhatsApp</span><span class="v">message me directly</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="mailto:zopairaly@gmail.com">
+        <span><span class="k">Email</span><span class="v">zopairaly@gmail.com</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="mailto:alyzopairaly@gmail.com">
+        <span><span class="k">Email, second</span><span class="v">alyzopairaly@gmail.com</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="tel:+201278310493">
+        <span><span class="k">Phone</span><span class="v">+20 127 831 0493</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="https://www.linkedin.com/in/aly-zopair-42aab4266/">
+        <span><span class="k">LinkedIn</span><span class="v">in/aly-zopair</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="https://github.com/zopair">
+        <span><span class="k">GitHub</span><span class="v">github.com/zopair</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="https://zopair.gumroad.com">
+        <span><span class="k">Gumroad store</span><span class="v">zopair.gumroad.com</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="link" href="https://x.com/AZopair">
+        <span><span class="k">X</span><span class="v">@AZopair</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <span class="link static">
+        <span><span class="k">Location</span><span class="v">Ismailia, Egypt</span></span><span class="arrow" aria-hidden="true">&#183;</span>
+      </span>
+    </div>
+  </section>
+
+  <section aria-labelledby="card-h">
+    <h2 id="card-h">Keep this card</h2>
+    <div class="cardblock">
+      <div class="qrbox">
+        <canvas id="qr" width="148" height="148" role="img" aria-label="QR code linking to this card"></canvas>
+        <small>Scan to open</small>
+      </div>
+      <div class="cardtext">
+        <h3>Scan, save, or share</h3>
+        <p>The QR code opens this page. The contact file adds name, phone, email and links to any phone or address book, with no app required.</p>
+        <div class="btnrow">
+          <button class="btn" id="vcardBtn" type="button">Save contact</button>
+          <button class="btn secondary" id="copyBtn" type="button">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Aly Hussein Zopair</span>
+    <span class="mono">Ismailia, Egypt · single-file systems</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CARD_URL = 'https://zopair.github.io/business-card/';
+
+  /* ---------- QR encoder (byte mode, ECC M, versions 1-10) ---------- */
+  function qrEncode(text) {
+    var data = [];
+    var enc = new TextEncoder().encode(text);
+    for (var i = 0; i < enc.length; i++) data.push(enc[i]);
+
+    var RS = {
+      1: [26, 10, [[1, 16]]],
+      2: [44, 16, [[1, 28]]],
+      3: [70, 26, [[1, 44]]],
+      4: [100, 18, [[2, 32]]],
+      5: [134, 24, [[2, 43]]],
+      6: [172, 16, [[4, 27]]],
+      7: [196, 18, [[4, 31]]],
+      8: [242, 22, [[2, 38], [2, 39]]],
+      9: [292, 22, [[3, 36], [2, 37]]],
+      10: [346, 26, [[4, 43], [1, 44]]]
+    };
+
+    var ver = 0, spec = null;
+    for (var v = 1; v <= 10; v++) {
+      var s = RS[v], dc = 0;
+      for (var b = 0; b < s[2].length; b++) dc += s[2][b][0] * s[2][b][1];
+      if (data.length <= dc - 2) { ver = v; spec = s; break; }
+    }
+    if (!ver) throw new Error('QR: text too long');
+
+    var ecLen = spec[1], blocks = spec[2], dataCwLen = 0;
+    for (var bi = 0; bi < blocks.length; bi++) dataCwLen += blocks[bi][0] * blocks[bi][1];
+
+    var bits = [];
+    function push(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >> k) & 1); }
+    push(4, 4);
+    push(data.length, 8);
+    for (var d = 0; d < data.length; d++) push(data[d], 8);
+    var totalDataBits = dataCwLen * 8;
+    push(0, Math.min(4, totalDataBits - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (var p = 0; p < bits.length; p += 8) {
+      var byteVal = 0;
+      for (var q = 0; q < 8; q++) byteVal = (byteVal << 1) | bits[p + q];
+      cw.push(byteVal);
+    }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (cw.length < dataCwLen) { cw.push(pad[pi % 2]); pi++; }
+
+    var EXP = new Array(512), LOG = new Array(256), x = 1;
+    for (var e = 0; e < 255; e++) { EXP[e] = x; LOG[x] = e; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var e2 = 255; e2 < 512; e2++) EXP[e2] = EXP[e2 - 255];
+    function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+    var gen = [1];
+    for (var g = 0; g < ecLen; g++) {
+      var next = new Array(gen.length + 1).fill(0);
+      for (var t = 0; t < gen.length; t++) { next[t] ^= gen[t]; next[t + 1] ^= gmul(gen[t], EXP[g]); }
+      gen = next;
+    }
+    function rsEcc(block) {
+      var res = new Array(ecLen).fill(0);
+      for (var i2 = 0; i2 < block.length; i2++) {
+        var factor = block[i2] ^ res[0];
+        res.shift(); res.push(0);
+        for (var j = 0; j < ecLen; j++) res[j] ^= gmul(gen[j + 1], factor);
+      }
+      return res;
+    }
+
+    var offset = 0, dataBlocks = [], eccBlocks = [];
+    for (var b2 = 0; b2 < blocks.length; b2++) {
+      for (var rep = 0; rep < blocks[b2][0]; rep++) {
+        var blk = cw.slice(offset, offset + blocks[b2][1]);
+        offset += blocks[b2][1];
+        dataBlocks.push(blk);
+        eccBlocks.push(rsEcc(blk));
+      }
+    }
+    var maxData = 0;
+    for (var md = 0; md < dataBlocks.length; md++) maxData = Math.max(maxData, dataBlocks[md].length);
+    var finalCw = [];
+    for (var col = 0; col < maxData; col++)
+      for (var db = 0; db < dataBlocks.length; db++)
+        if (col < dataBlocks[db].length) finalCw.push(dataBlocks[db][col]);
+    for (var col2 = 0; col2 < ecLen; col2++)
+      for (var eb = 0; eb < eccBlocks.length; eb++) finalCw.push(eccBlocks[eb][col2]);
+
+    var size = ver * 4 + 17, m = [];
+    for (var r = 0; r < size; r++) m.push(new Array(size).fill(null));
+
+    var finder = [[0, 0], [0, size - 7], [size - 7, 0]];
+    for (var f = 0; f < 3; f++) {
+      var fr = finder[f][0], fc = finder[f][1];
+      for (var rr = -1; rr <= 7; rr++) {
+        for (var cc = -1; cc <= 7; cc++) {
+          var r3 = fr + rr, c3 = fc + cc;
+          if (r3 < 0 || c3 < 0 || r3 >= size || c3 >= size) continue;
+          var on = (rr >= 0 && rr <= 6 && (cc === 0 || cc === 6)) ||
+                   (cc >= 0 && cc <= 6 && (rr === 0 || rr === 6)) ||
+                   (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+          m[r3][c3] = on ? 1 : 0;
+        }
+      }
+    }
+    for (var t2 = 8; t2 < size - 8; t2++) { m[6][t2] = t2 % 2 === 0 ? 1 : 0; m[t2][6] = t2 % 2 === 0 ? 1 : 0; }
+
+    var AP = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
+    var centers = AP[ver];
+    for (var a = 0; a < centers.length; a++) {
+      for (var b3 = 0; b3 < centers.length; b3++) {
+        var ar = centers[a], ac = centers[b3];
+        if ((ar <= 8 && ac <= 8) || (ar <= 8 && ac >= size - 9) || (ar >= size - 9 && ac <= 8)) continue;
+        for (var dr = -2; dr <= 2; dr++)
+          for (var dc2 = -2; dc2 <= 2; dc2++)
+            m[ar + dr][ac + dc2] = Math.max(Math.abs(dr), Math.abs(dc2)) !== 1 ? 1 : 0;
+      }
+    }
+    for (var i3 = 0; i3 < 9; i3++) {
+      if (m[8][i3] === null) m[8][i3] = 0;
+      if (m[i3][8] === null) m[i3][8] = 0;
+    }
+    for (var i4 = 0; i4 < 8; i4++) {
+      if (m[8][size - 1 - i4] === null) m[8][size - 1 - i4] = 0;
+      if (m[size - 1 - i4][8] === null) m[size - 1 - i4][8] = 0;
+    }
+    m[size - 8][8] = 1;
+
+    if (ver >= 7) {
+      var vd = ver << 12;
+      function bitlen(n) { var l = 0; while (n) { l++; n >>>= 1; } return l; }
+      while (bitlen(vd) >= 13) vd ^= 0x1F25 << (bitlen(vd) - 13);
+      var vinfo = (ver << 12) | vd;
+      for (var vi = 0; vi < 18; vi++) {
+        var bitv = (vinfo >> vi) & 1;
+        m[Math.floor(vi / 3)][vi % 3 + size - 11] = bitv;
+        m[vi % 3 + size - 11][Math.floor(vi / 3)] = bitv;
+      }
+    }
+
+    function maskFn(mask, i5, j5) {
+      switch (mask) {
+        case 0: return (i5 + j5) % 2 === 0;
+        case 1: return i5 % 2 === 0;
+        case 2: return j5 % 3 === 0;
+        case 3: return (i5 + j5) % 3 === 0;
+        case 4: return (Math.floor(i5 / 2) + Math.floor(j5 / 3)) % 2 === 0;
+        case 5: return (i5 * j5) % 2 + (i5 * j5) % 3 === 0;
+        case 6: return ((i5 * j5) % 2 + (i5 * j5) % 3) % 2 === 0;
+        case 7: return ((i5 * j5) % 3 + (i5 + j5) % 2) % 2 === 0;
+      }
+    }
+    function bchFormat(mask) {
+      var fmtData = mask; // ECC level M = 00
+      var d2 = fmtData << 10;
+      for (var i6 = 0; i6 < 10; i6++) { if (d2 & (0x400 << i6)) d2 ^= 0x537 << i6; }
+      return ((fmtData << 10) | d2) ^ 0x5412;
+    }
+    function placeFormat(mask) {
+      var fmt = bchFormat(mask);
+      for (var i7 = 0; i7 < 15; i7++) {
+        var bit = (fmt >> i7) & 1;
+        if (i7 < 6) m[i7][8] = bit;
+        else if (i7 < 8) m[i7 + 1][8] = bit;
+        else m[size - 15 + i7][8] = bit;
+
+        if (i7 < 8) m[8][size - 1 - i7] = bit;
+        else if (i7 < 9) m[8][15 - i7] = bit;
+        else m[8][14 - i7] = bit;
+      }
+      m[size - 8][8] = 1;
+    }
+    function placeData(mask) {
+      var inc = -1, row = size - 1, bitIndex = 7, byteIndex = 0;
+      for (var col3 = size - 1; col3 > 0; col3 -= 2) {
+        if (col3 === 6) col3--;
+        while (true) {
+          for (var c4 = 0; c4 < 2; c4++) {
+            if (m[row][col3 - c4] === null) {
+              var dark = false;
+              if (byteIndex < finalCw.length) dark = ((finalCw[byteIndex] >>> bitIndex) & 1) === 1;
+              if (maskFn(mask, row, col3 - c4)) dark = !dark;
+              m[row][col3 - c4] = dark ? 1 : 0;
+              bitIndex--;
+              if (bitIndex === -1) { byteIndex++; bitIndex = 7; }
+            }
+          }
+          row += inc;
+          if (row < 0 || row >= size) { row -= inc; inc = -inc; break; }
+        }
+      }
+    }
+    function penalty() {
+      var score = 0, r4, c5, run, darkCount = 0;
+      for (r4 = 0; r4 < size; r4++) {
+        run = 1;
+        for (c5 = 1; c5 < size; c5++) {
+          if (m[r4][c5] === m[r4][c5 - 1]) run++;
+          else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+        }
+        if (run >= 5) score += 3 + (run - 5);
+      }
+      for (c5 = 0; c5 < size; c5++) {
+        run = 1;
+        for (r4 = 1; r4 < size; r4++) {
+          if (m[r4][c5] === m[r4 - 1][c5]) run++;
+          else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+        }
+        if (run >= 5) score += 3 + (run - 5);
+      }
+      for (r4 = 0; r4 < size - 1; r4++)
+        for (c5 = 0; c5 < size - 1; c5++) {
+          var v0 = m[r4][c5];
+          if (v0 === m[r4][c5 + 1] && v0 === m[r4 + 1][c5] && v0 === m[r4 + 1][c5 + 1]) score += 3;
+        }
+      var pat1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], pat2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+      function matchAt(arr, start, pat) {
+        for (var k = 0; k < 11; k++) if (arr[start + k] !== pat[k]) return false;
+        return true;
+      }
+      for (r4 = 0; r4 < size; r4++) {
+        for (c5 = 0; c5 + 11 <= size; c5++) {
+          if (matchAt(m[r4], c5, pat1) || matchAt(m[r4], c5, pat2)) score += 40;
+        }
+      }
+      for (c5 = 0; c5 < size; c5++) {
+        var colArr = [];
+        for (r4 = 0; r4 < size; r4++) colArr.push(m[r4][c5]);
+        for (r4 = 0; r4 + 11 <= size; r4++) {
+          if (matchAt(colArr, r4, pat1) || matchAt(colArr, r4, pat2)) score += 40;
+        }
+      }
+      for (r4 = 0; r4 < size; r4++) for (c5 = 0; c5 < size; c5++) if (m[r4][c5]) darkCount++;
+      var ratio = darkCount * 100 / (size * size);
+      score += Math.floor(Math.abs(ratio - 50) / 5) * 10;
+      return score;
+    }
+
+    var best = null, bestScore = Infinity;
+    for (var mk = 0; mk < 8; mk++) {
+      var work = m.map(function (row) { return row.slice(); });
+      var save = m;
+      m = work;
+      placeFormat(mk);
+      placeData(mk);
+      var sc = penalty();
+      m = save;
+      if (sc < bestScore) { bestScore = sc; best = work; }
+    }
+    return { size: size, modules: best };
+  }
+
+  function drawQr(canvas, text) {
+    var res = qrEncode(text);
+    var modules = res.modules, count = res.size;
+    var quiet = 4, total = count + quiet * 2;
+    var dpr = Math.max(1, Math.min(4, window.devicePixelRatio || 1));
+    var cssSize = canvas.clientWidth || 148;
+    var px = Math.floor(cssSize * dpr);
+    canvas.width = px;
+    canvas.height = px;
+    var scale = Math.floor(px / total);
+    var offset = Math.floor((px - scale * total) / 2);
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = '#101418';
+    for (var y = 0; y < count; y++) {
+      for (var x = 0; x < count; x++) {
+        if (modules[y][x]) {
+          ctx.fillRect(offset + (x + quiet) * scale, offset + (y + quiet) * scale, scale, scale);
+        }
+      }
+    }
+    canvas.dataset.qrText = text;
+  }
+
+  /* ---------- vCard ---------- */
+  function fold(line) {
+    if (line.length <= 75) return line;
+    var out = line.slice(0, 75);
+    var rest = line.slice(75);
+    while (rest.length > 74) {
+      out += '\r\n ' + rest.slice(0, 74);
+      rest = rest.slice(74);
+    }
+    return out + '\r\n ' + rest;
+  }
+  function buildVCard() {
+    var lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Zopair;Aly;;;',
+      'FN:Aly Zopair',
+      'TITLE:Software developer - custom systems, automation and offline tools',
+      'TEL;TYPE=CELL,VOICE:+201278310493',
+      'EMAIL;TYPE=INTERNET,HOME:zopairaly@gmail.com',
+      'EMAIL;TYPE=INTERNET:alyzopairaly@gmail.com',
+      'URL:' + CARD_URL,
+      'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/aly-zopair-42aab4266/',
+      'X-SOCIALPROFILE;TYPE=github:https://github.com/zopair',
+      'X-SOCIALPROFILE;TYPE=x:https://x.com/AZopair',
+      'URL;TYPE=whatsapp:https://wa.me/201278310493',
+      'URL;TYPE=store:https://zopair.gumroad.com',
+      'URL;TYPE=portfolio:https://sites.google.com/view/alyzopair-portfolio',
+      'ADR;TYPE=WORK:;;Ismailia;;;Egypt',
+      'NOTE:Builds complete working systems as single files that run with no server and no subscription.',
+      'END:VCARD'
+    ];
+    return lines.map(fold).join('\r\n') + '\r\n';
+  }
+  window.__buildVCard = buildVCard;
+
+  function saveVCard() {
+    var text = buildVCard();
+    var blob = new Blob([text], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'aly-zopair.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('az-theme'); } catch (err) { stored = null; }
+  if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paintThemeLabel() {
+    var t = currentTheme();
+    document.getElementById('themeIcon').textContent = t === 'dark' ? '☾' : '☀';
+    document.getElementById('themeLabel').textContent = t === 'dark' ? 'Dark' : 'Light';
+  }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('az-theme', next); } catch (err) {}
+    paintThemeLabel();
+    drawQr(document.getElementById('qr'), CARD_URL);
+  });
+
+  document.getElementById('vcardBtn').addEventListener('click', saveVCard);
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var btn = this;
+    function done(ok) {
+      btn.textContent = ok ? 'Link copied' : 'Copy failed';
+      setTimeout(function () { btn.textContent = 'Copy link'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CARD_URL).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+
+  paintThemeLabel();
+  drawQr(document.getElementById('qr'), CARD_URL);
+  window.addEventListener('resize', function () { drawQr(document.getElementById('qr'), CARD_URL); });
+})();
+</script>
+</body>
+</html>
