@@ -694,6 +694,44 @@
   document.getElementById('vcardBtn').addEventListener('click', saveVCard);
   document.getElementById('copyBtn').addEventListener('click', function () {
     var btn = this;
+    var reset = null;
+    function done(ok) {
+      btn.textContent = ok ? 'Link copied' : 'Copy failed';
+      clearTimeout(reset);
+      reset = setTimeout(function () { btn.textContent = 'Copy link'; }, 2000);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = CARD_URL;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (err) {
+        done(false);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var p = navigator.clipboard.writeText(CARD_URL);
+      if (p && typeof p.then === 'function') { p.then(function () { done(true); }, fallback); }
+      else { fallback(); }
+    } else {
+      fallback();
+    }
+  });
+
+  paintThemeLabel();
+    drawQr(document.getElementById('qr'), CARD_URL);
+  });
+
+  document.getElementById('vcardBtn').addEventListener('click', saveVCard);
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var btn = this;
     function done(ok) {
       btn.textContent = ok ? 'Link copied' : 'Copy failed';
       setTimeout(function () { btn.textContent = 'Copy link'; }, 1800);
