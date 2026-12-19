@@ -1,350 +1,20 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="auto">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aly Zopair - Software developer</title>
-<meta name="description" content="Aly Zopair, independent software developer in Ismailia, Egypt. Custom systems, automation and offline single-file tools.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Aly Zopair - Software developer">
-<meta property="og:description" content="Custom systems, automation and offline tools. Single files that run with no server and no subscription.">
-<meta property="og:type" content="profile">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181f'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #f6f6f4;
-    --surface: #ffffff;
-    --surface-2: #f0f1ee;
-    --ink: #15181d;
-    --ink-2: #3c424d;
-    --muted: #626a77;
-    --line: #e0e2e0;
-    --accent: #1d4ed8;
-    --accent-ink: #ffffff;
-    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .05);
-    --radius: 14px;
-    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    html[data-theme="auto"] {
-      --bg: #0e1116;
-      --surface: #151a21;
-      --surface-2: #1b2129;
-      --ink: #e9ecf1;
-      --ink-2: #c3cad4;
-      --muted: #98a1af;
-      --line: #252c36;
-      --accent: #8ab0ff;
-      --accent-ink: #0e1116;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
-    }
-  }
-  html[data-theme="dark"] {
-    --bg: #0e1116;
-    --surface: #151a21;
-    --surface-2: #1b2129;
-    --ink: #e9ecf1;
-    --ink-2: #c3cad4;
-    --muted: #98a1af;
-    --line: #252c36;
-    --accent: #8ab0ff;
-    --accent-ink: #0e1116;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
-  }
-  html[data-theme="light"] {
-    --bg: #f6f6f4;
-    --surface: #ffffff;
-    --surface-2: #f0f1ee;
-    --ink: #15181d;
-    --ink-2: #3c424d;
-    --muted: #626a77;
-    --line: #e0e2e0;
-    --accent: #1d4ed8;
-    --accent-ink: #ffffff;
-    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .05);
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 2px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-  .wrap { max-width: 780px; margin: 0 auto; padding: 20px 18px 56px; }
-
-  /* Header */
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 12px; letter-spacing: .04em; }
-  .theme-btn { appearance: none; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  .theme-btn:hover { color: var(--ink); }
-
-  header.hero { padding: 4px 0 6px; }
-  h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 10px; font-weight: 700; }
-  .role { font-size: clamp(16px, 3.6vw, 19px); color: var(--ink-2); margin: 0 0 14px; font-weight: 500; }
-  .pitch { font-size: 16px; color: var(--muted); margin: 0; max-width: 60ch; }
-
-  /* Contact strip */
-  .contact { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
-  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; font-size: 13.5px; color: var(--ink-2); }
-  .chip a { color: inherit; }
-  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
-
-  /* Sections */
-  section { margin-top: 34px; }
-  h2 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
-
-  .links { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  @media (min-width: 560px) { .links { grid-template-columns: 1fr 1fr; } }
-  .link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
-  .link:hover { text-decoration: none; border-color: var(--accent); }
-  .link .k { font-size: 14.5px; font-weight: 600; }
-  .link .v { font-size: 12.5px; color: var(--muted); display: block; margin-top: 1px; }
-  .link .arrow { color: var(--muted); font-size: 15px; flex: none; }
-  .link:hover .arrow { color: var(--accent); }
-
-  .link.feature { padding: 16px; }
-  .link.feature .k { font-size: 16px; }
-  .link.static:hover { border-color: var(--line); }
-  .work { display: grid; gap: 10px; }
-  .item { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .item h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; }
-  .item h3 a { color: var(--ink); }
-  .item h3 a:hover { color: var(--accent); }
-  .item p { margin: 0; color: var(--muted); font-size: 14px; }
-  .item .meta { margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
-  .item .meta a { color: var(--accent); }
-
-  .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-  .group + .group { margin-top: 10px; }
-  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-  .group-head h3 { margin: 0; font-size: 15.5px; font-weight: 650; }
-  .price { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .tools { display: grid; grid-template-columns: 1fr; gap: 6px; }
-  @media (min-width: 600px) { .tools { grid-template-columns: 1fr 1fr; } }
-  .tool { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--surface-2); border-radius: 9px; font-size: 13.5px; color: var(--ink-2); }
-  .tool:hover { text-decoration: none; color: var(--ink); background: var(--line); }
-  .tool .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); flex: none; }
-  .rows { display: grid; gap: 2px; }
-  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-  .row:last-child { border-bottom: 0; }
-  .row a { color: var(--ink); }
-  .row a:hover { color: var(--accent); }
-  .row .p { font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex: none; }
-
-  /* Card block */
-  .cardblock { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
-  @media (min-width: 560px) { .cardblock { grid-template-columns: auto 1fr; gap: 22px; } }
-  .qrbox { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  #qr { width: 148px; height: 148px; image-rendering: pixelated; border-radius: 8px; background: #fff; padding: 6px; box-shadow: inset 0 0 0 1px var(--line); }
-  .qrbox small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-  .cardtext h3 { margin: 0 0 6px; font-size: 16px; }
-  .cardtext p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-  .btn { appearance: none; border: 0; background: var(--ink); color: var(--bg); font: inherit; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-  .btn:hover { opacity: .9; }
-  .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
-  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
-  footer .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
-
-  @media print {
-    :root { --bg: #fff; --surface: #fff; --shadow: none; }
-    .topbar, .theme-btn, .btnrow { display: none; }
-    .wrap { max-width: none; padding: 0; }
-    a { color: #000; }
-    .cardblock { box-shadow: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <div class="topbar">
-    <div class="brand"><span class="mark">AZ</span><span>Independent software developer</span></div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span id="themeIcon">◐</span><span id="themeLabel">Theme</span></button>
-  </div>
-
-  <header class="hero">
-    <h1>Aly Zopair</h1>
-    <p class="role">Software developer - custom systems, automation and offline tools</p>
-    <p class="pitch">I build complete working systems as single files that run with no server and no subscription: one HTML file, opened on any machine, offline, with the data never leaving it.</p>
-    <div class="contact">
-      <span class="chip"><span class="dot"></span><a href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a></span>
-      <span class="chip"><span class="dot"></span><a href="tel:+201278310493">+20 127 831 0493</a></span>
-      <span class="chip"><span class="dot"></span>Ismailia, Egypt</span>
-    </div>
-  </header>
-
-  <section aria-labelledby="work-h">
-    <h2 id="work-h">Selected work</h2>
-    <div class="work">
-
-      <article class="item">
-        <h3><a href="https://github.com/zopair/zero-server-microtools">Zero-Server Micro-Tools</a></h3>
-        <p>Thirty small business tools, each one a single HTML file: no build step, no backend, no network request, no telemetry. Built and tested, 373 unit tests plus a rendered check in headless Chrome.</p>
-        <div class="meta"><span>HTML</span><span>30 tools tested</span><a href="https://github.com/zopair/zero-server-microtools">Source</a></div>
-      </article>
-
-      <article class="item">
-        <h3><a href="https://zopair.github.io/hotel-pms-demo/">Hotel PMS demo</a></h3>
-        <p>A working hotel front desk in one file: check-in and check-out, direct bookings, room moves, an auto-generated confirmation voucher, night audit, and 17 management reports with line-by-line tax breakdown, in Arabic and English.</p>
-        <div class="meta"><span>HTML</span><span>Live demo</span><a href="https://zopair.github.io/hotel-pms-demo/">Open</a><a href="https://github.com/zopair/hotel-pms-demo">Source</a></div>
-      </article>
-
-      <article class="item">
-        <h3><a href="https://github.com/zopair/Egypt-Industrial-Gaps-Research">Egypt industrial gaps research</a></h3>
-        <p>An evidence base on Egypt's import dependence, substitution capacity and export opportunity: 39,153 rows of UN Comtrade data for 2020-2024, every figure carrying its source id, reference year and confidence level, feeding a policy paper.</p>
-        <div class="meta"><span>Python</span><span>Research</span><a href="https://github.com/zopair/Egypt-Industrial-Gaps-Research">Source</a></div>
-      </article>
-
-      <article class="item">
-        <h3><a href="https://zopair.github.io/AEGIS-Evidence/">AEGIS-Evidence</a></h3>
-        <p>Cryptographic execution receipts for AI agents: every tool call emits an ECDSA P-256 signed receipt, the receipts hash-chain, and one altered character breaks verification at that exact step. Open spec, zero dependencies, live verifier.</p>
-        <div class="meta"><span>JavaScript</span><span>MIT</span><a href="https://zopair.github.io/AEGIS-Evidence/">Verifier</a><a href="https://github.com/zopair/AEGIS-Evidence">Source</a></div>
-      </article>
-
-      <article class="item">
-        <h3><a href="https://github.com/zopair/ZForge">ZForge</a></h3>
-        <p>An engineering platform that turns a plain request into a reviewable plan, runs bounded work in a workspace, and returns an inspectable result, using GitHub Actions as the runner so it needs no paid API or always-on server.</p>
-        <div class="meta"><span>JavaScript / Node</span><span>Proof of concept</span><a href="https://zopair.github.io/ZForge/">Demo</a><a href="https://github.com/zopair/ZForge">Source</a></div>
-      </article>
-
-      <article class="item">
-        <h3><a href="https://zopair.github.io/Zubair-Engineering-Lab/">Zubair Engineering Lab</a></h3>
-        <p>A portfolio control plane: eight reproducible work samples with source, synthetic fixtures and acceptance tests, plus a capability map that separates proven, partly proven and untested work.</p>
-        <div class="meta"><span>Python</span><span>8 work samples</span><a href="https://zopair.github.io/Zubair-Engineering-Lab/">Open</a><a href="https://github.com/zopair/Zubair-Engineering-Lab">Source</a></div>
-      </article>
-
-      <article class="item">
-        <h3><a href="https://github.com/zopair/arabic-excel-systems">Arabic Excel systems</a></h3>
-        <p>Five complete Arabic right-to-left Excel systems for local businesses: school administration, attendance, payroll, sales and inventory, generated with openpyxl, with KPI dashboards and formulas re-checked by LibreOffice in CI.</p>
-        <div class="meta"><span>Python / Excel</span><span>5 systems</span><a href="https://github.com/zopair/arabic-excel-systems">Source</a></div>
-      </article>
-
-    </div>
-  </section>
-
-  <section aria-labelledby="products-h">
-    <h2 id="products-h">Products</h2>
-
-    <div class="group">
-      <div class="group-head">
-        <h3>Zero-server micro-tools</h3>
-        <span class="price">$39 each</span>
-      </div>
-      <div class="tools">
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-pii-redactor"><span class="tag">01</span>Redact - offline PII redactor</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-crm-dedupe"><span class="tag">02</span>Dupe - CRM duplicate finder</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-vector-db-sizing"><span class="tag">03</span>Vector - vector database sizing and cost</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-offboarding-checklist"><span class="tag">04</span>Exit - offboarding access revocation checklist</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-meeting-actions"><span class="tag">05</span>Actions - meeting notes to action items</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-k8s-yaml-lint"><span class="tag">06</span>Manifest - Kubernetes YAML security linter</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-cloud-waste"><span class="tag">07</span>Idle - cloud waste finder</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-invoice-po-check"><span class="tag">08</span>Match - invoice and purchase order checker</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-schema-drift"><span class="tag">09</span>Drift - schema drift detector</a>
-        <a class="tool" href="https://zopair.gumroad.com/l/zopair-saas-sprawl-audit"><span class="tag">10</span>Sprawl - SaaS subscription audit</a>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-head">
-        <h3>Other products</h3>
-        <span class="price">Gumroad</span>
-      </div>
-      <div class="rows">
-        <div class="row"><a href="https://zopair.gumroad.com/l/digital-shield">ZOPAIR Digital Shield: offline file encryptor</a><span class="p">$100</span></div>
-        <div class="row"><a href="https://zopair.gumroad.com/l/pufmfd">Separate Ledgers: budget and profit pack</a><span class="p">$100</span></div>
-        <div class="row"><a href="https://zopair.gumroad.com/l/mizan-en">Mizan sales analyzer (English edition)</a><span class="p">$100</span></div>
-        <div class="row"><a href="https://zopair.gumroad.com/l/jumwtt" lang="ar" dir="rtl">ميزان - نظام تحليل أرباح المتاجر</a><span class="p">$100</span></div>
-        <div class="row"><a href="https://zopair.gumroad.com/l/aegis-evidence-enterprise">AEGIS Evidence - enterprise audit and governance pack</a><span class="p">$149</span></div>
-        <div class="row"><a href="https://zopair.gumroad.com/l/aegis-evidence-starter">AEGIS Evidence - starter compliance pack</a><span class="p">$29</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="portfolio-h">
-    <h2 id="portfolio-h">Portfolio site</h2>
-    <a class="link feature" href="https://sites.google.com/view/alyzopair-portfolio">
-      <span><span class="k">Portfolio and work gallery</span><span class="v">sites.google.com/view/alyzopair-portfolio</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-    </a>
-  </section>
-
-  <section aria-labelledby="contact-h">
-    <h2 id="contact-h">Reach me</h2>
-    <div class="links">
-      <a class="link" href="https://wa.me/201278310493?text=Hi%20Aly%2C%20I%20found%20your%20business%20card%20and%20would%20like%20to%20talk%20about%20a%20project.">
-        <span><span class="k">WhatsApp</span><span class="v">message me directly</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="mailto:zopairaly@gmail.com">
-        <span><span class="k">Email</span><span class="v">zopairaly@gmail.com</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="mailto:alyzopairaly@gmail.com">
-        <span><span class="k">Email, second</span><span class="v">alyzopairaly@gmail.com</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="tel:+201278310493">
-        <span><span class="k">Phone</span><span class="v">+20 127 831 0493</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="https://www.linkedin.com/in/aly-zopair-42aab4266/">
-        <span><span class="k">LinkedIn</span><span class="v">in/aly-zopair</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="https://github.com/zopair">
-        <span><span class="k">GitHub</span><span class="v">github.com/zopair</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="https://zopair.gumroad.com">
-        <span><span class="k">Gumroad store</span><span class="v">zopair.gumroad.com</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="link" href="https://x.com/AZopair">
-        <span><span class="k">X</span><span class="v">@AZopair</span></span><span class="arrow" aria-hidden="true">&#8599;</span>
-      </a>
-      <span class="link static">
-        <span><span class="k">Location</span><span class="v">Ismailia, Egypt</span></span><span class="arrow" aria-hidden="true">&#183;</span>
-      </span>
-    </div>
-  </section>
-
-  <section aria-labelledby="card-h">
-    <h2 id="card-h">Keep this card</h2>
-    <div class="cardblock">
-      <div class="qrbox">
-        <canvas id="qr" width="148" height="148" role="img" aria-label="QR code linking to this card"></canvas>
-        <small>Scan to open</small>
-      </div>
-      <div class="cardtext">
-        <h3>Scan, save, or share</h3>
-        <p>The QR code opens this page. The contact file adds name, phone, email and links to any phone or address book, with no app required.</p>
-        <div class="btnrow">
-          <button class="btn" id="vcardBtn" type="button">Save contact</button>
-          <button class="btn secondary" id="copyBtn" type="button">Copy link</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Aly Hussein Zopair</span>
-    <span class="mono">Ismailia, Egypt · single-file systems</span>
-  </footer>
-</div>
-
-<script>
+<html lang="en" dir="ltr" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aly Zopair — Executive Digital Business Card</title>
+  <meta name="description" content="Independent software developer — custom systems, automation, and zero-server offline tools. Ismailia, Egypt.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Aly Zopair — Executive Digital Business Card">
+  <meta property="og:description" content="Custom systems, automation and zero-server offline tools. Single files that run with no server and no subscription.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://zopair.github.io/business-card/">
+  <meta name="theme-color" content="#060a13">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a101d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23d4af6e' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E">
+  
+  
+  
+  <script>
 (function () {
-  'use strict';
-
-  var CARD_URL = 'https://zopair.github.io/business-card/';
-
-  /* ---------- QR encoder (byte mode, ECC M, versions 1-10) ---------- */
   function qrEncode(text) {
     var data = [];
     var enc = new TextEncoder().encode(text);
@@ -594,150 +264,2314 @@
     return { size: size, modules: best };
   }
 
-  function drawQr(canvas, text) {
-    var res = qrEncode(text);
-    var modules = res.modules, count = res.size;
-    var quiet = 4, total = count + quiet * 2;
-    var dpr = Math.max(1, Math.min(4, window.devicePixelRatio || 1));
-    var cssSize = canvas.clientWidth || 148;
-    var px = Math.floor(cssSize * dpr);
-    canvas.width = px;
-    canvas.height = px;
-    var scale = Math.floor(px / total);
-    var offset = Math.floor((px - scale * total) / 2);
-    var ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, px, px);
-    ctx.fillStyle = '#101418';
-    for (var y = 0; y < count; y++) {
-      for (var x = 0; x < count; x++) {
-        if (modules[y][x]) {
-          ctx.fillRect(offset + (x + quiet) * scale, offset + (y + quiet) * scale, scale, scale);
+  
+  window.qrcode = function (typeNumber, ecLevel) {
+    var data = '';
+    return {
+      addData: function (s) { data += String(s); },
+      make: function () { this._res = qrEncode(data); },
+      getModuleCount: function () { return this._res.size; },
+      isDark: function (r, c) { return this._res.modules[r][c]; },
+      createSvgTag: function (opts) {
+        opts = opts || {};
+        var cell = opts.cellSize || 4, margin = (opts.margin === undefined ? 4 : opts.margin);
+        var n = this._res.size, dim = (n + margin * 2) * cell;
+        var out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" width="' + dim + '" height="' + dim + '" shape-rendering="crispEdges">',
+                   '<rect width="' + dim + '" height="' + dim + '" fill="#ffffff"/>'];
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (this._res.modules[r][c]) {
+              out.push('<rect x="' + ((c + margin) * cell) + '" y="' + ((r + margin) * cell) + '" width="' + cell + '" height="' + cell + '" fill="#0a101d"/>');
+            }
+          }
         }
+        out.push('</svg>');
+        return out.join('');
       }
-    }
-    canvas.dataset.qrText = text;
-  }
-
-  /* ---------- vCard ---------- */
-  function fold(line) {
-    if (line.length <= 75) return line;
-    var out = line.slice(0, 75);
-    var rest = line.slice(75);
-    while (rest.length > 74) {
-      out += '\r\n ' + rest.slice(0, 74);
-      rest = rest.slice(74);
-    }
-    return out + '\r\n ' + rest;
-  }
-  function buildVCard() {
-    var lines = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      'N:Zopair;Aly;;;',
-      'FN:Aly Zopair',
-      'TITLE:Software developer - custom systems, automation and offline tools',
-      'TEL;TYPE=CELL,VOICE:+201278310493',
-      'EMAIL;TYPE=INTERNET,HOME:zopairaly@gmail.com',
-      'EMAIL;TYPE=INTERNET:alyzopairaly@gmail.com',
-      'URL:' + CARD_URL,
-      'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/aly-zopair-42aab4266/',
-      'X-SOCIALPROFILE;TYPE=github:https://github.com/zopair',
-      'X-SOCIALPROFILE;TYPE=x:https://x.com/AZopair',
-      'URL;TYPE=whatsapp:https://wa.me/201278310493',
-      'URL;TYPE=store:https://zopair.gumroad.com',
-      'URL;TYPE=portfolio:https://sites.google.com/view/alyzopair-portfolio',
-      'ADR;TYPE=WORK:;;Ismailia;;;Egypt',
-      'NOTE:Builds complete working systems as single files that run with no server and no subscription.',
-      'END:VCARD'
-    ];
-    return lines.map(fold).join('\r\n') + '\r\n';
-  }
-  window.__buildVCard = buildVCard;
-
-  function saveVCard() {
-    var text = buildVCard();
-    var blob = new Blob([text], { type: 'text/vcard;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'aly-zopair.vcf';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-  }
-
-  /* ---------- theme ---------- */
-  var root = document.documentElement;
-  var stored = null;
-  try { stored = localStorage.getItem('az-theme'); } catch (err) { stored = null; }
-  if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
-  function currentTheme() {
-    var t = root.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  }
-  function paintThemeLabel() {
-    var t = currentTheme();
-    document.getElementById('themeIcon').textContent = t === 'dark' ? '☾' : '☀';
-    document.getElementById('themeLabel').textContent = t === 'dark' ? 'Dark' : 'Light';
-  }
-  document.getElementById('themeBtn').addEventListener('click', function () {
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('az-theme', next); } catch (err) {}
-    paintThemeLabel();
-    drawQr(document.getElementById('qr'), CARD_URL);
-  });
-
-  document.getElementById('vcardBtn').addEventListener('click', saveVCard);
-
-  document.getElementById('copyBtn').addEventListener('click', function () {
-    var btn = this;
-    var reset = null;
-    function done(ok) {
-      btn.textContent = ok ? 'Link copied' : 'Copy failed';
-      clearTimeout(reset);
-      reset = setTimeout(function () { btn.textContent = 'Copy link'; }, 2000);
-    }
-    var settled = false;
-    function finish(ok) {
-      if (settled) return;
-      settled = true;
-      done(ok);
-    }
-    function fallbackNow() {
-      if (settled) return;
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = CARD_URL;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        finish(!!ok);
-      } catch (err) {
-        finish(false);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      var p = navigator.clipboard.writeText(CARD_URL);
-      if (p && typeof p.then === 'function') { p.then(function () { finish(true); }, fallbackNow); }
-      else { fallbackNow(); }
-      setTimeout(fallbackNow, 800);
-    } else {
-      fallbackNow();
-    }
-  });
-
-  paintThemeLabel();
-  drawQr(document.getElementById('qr'), CARD_URL);
-  window.addEventListener('resize', function () { drawQr(document.getElementById('qr'), CARD_URL); });
+    };
+  };
 })();
 </script>
-</body>
-</html>
+  <style>
+    :root {
+      /* Official Executive Palette — Midnight Navy & Antique Champagne Gold */
+      --bg: #060a13;
+      --bg-deep: #04070e;
+      --bg-elevated: #0c1425;
+      --bg-card: rgba(12, 20, 37, 0.76);
+      --bg-card-hover: rgba(17, 28, 50, 0.94);
+      --bg-soft: rgba(212, 175, 110, 0.06);
+      --border: rgba(163, 177, 198, 0.14);
+      --border-gold: rgba(212, 175, 110, 0.28);
+      --border-strong: rgba(212, 175, 110, 0.56);
+      --specular: rgba(255, 255, 255, 0.07);
+
+      --text: #f7f8fa;
+      --text-ivory: #ede7db;
+      --text-muted: #a3b1c6;
+      --text-dim: #6e7f99;
+
+      --accent: #d4af6e;
+      --accent-light: #e7cb95;
+      --accent-hover: #c59b54;
+      --accent-soft: rgba(212, 175, 110, 0.13);
+      --accent-text: #e5c992;
+      --accent-ink: #0a101d;
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-text: #34d399;
+
+      --grid-color: rgba(212, 175, 110, 0.055);
+      --aura-1: rgba(212, 175, 110, 0.12);
+      --aura-2: rgba(30, 58, 138, 0.22);
+      --aura-3: rgba(16, 185, 129, 0.06);
+
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --shadow-gold: 0 10px 28px rgba(212, 175, 110, 0.18);
+
+      --radius-lg: 24px;
+      --radius: 18px;
+      --radius-sm: 12px;
+
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[dir="rtl"] {
+      --font-sans: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      /* Official Editorial Palette — Archival Ivory, Sovereign Navy & Burnished Gold */
+      --bg: #f6f3ed;
+      --bg-deep: #ede8df;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: #ffffff;
+      --bg-soft: rgba(11, 22, 44, 0.04);
+      --border: rgba(11, 22, 44, 0.10);
+      --border-gold: rgba(158, 117, 50, 0.26);
+      --border-strong: rgba(158, 117, 50, 0.52);
+      --specular: rgba(255, 255, 255, 0.9);
+
+      --text: #0b162c;
+      --text-ivory: #0b162c;
+      --text-muted: #42526b;
+      --text-dim: #64748b;
+
+      --accent: #9e7532;
+      --accent-light: #b88b3d;
+      --accent-hover: #876227;
+      --accent-soft: rgba(158, 117, 50, 0.10);
+      --accent-text: #876227;
+      --accent-ink: #ffffff;
+
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+      --emerald-text: #047857;
+
+      --grid-color: rgba(11, 22, 44, 0.055);
+      --aura-1: rgba(158, 117, 50, 0.10);
+      --aura-2: rgba(11, 22, 44, 0.06);
+      --aura-3: rgba(5, 150, 105, 0.05);
+
+      --shadow: 0 24px 56px rgba(11, 22, 44, 0.09);
+      --shadow-sm: 0 6px 20px rgba(11, 22, 44, 0.05);
+      --shadow-gold: 0 10px 24px rgba(158, 117, 50, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html {
+      scroll-padding-top: 112px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Multi-layered Architectural Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 18% -8%, var(--aura-1), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 88% 12%, var(--aura-2), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 96%, var(--aura-3), transparent 70%);
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 18%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 18%, transparent 80%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--aura-1), transparent 68%);
+      filter: blur(48px);
+      top: -120px;
+      inset-inline-end: -80px;
+      animation: drift 16s ease-in-out infinite alternate;
+      opacity: 0.75;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-36px, 28px) scale(1.08); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 18px 72px;
+    }
+
+    /* Floating Glass Topbar */
+    .topbar-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      padding: 0 18px;
+      margin-top: 12px;
+    }
+
+    .topbar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+      border: 1px solid var(--border-gold);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--accent-light), var(--accent-hover));
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      color: var(--emerald-text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .top-nav-link {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .top-nav-link:hover,
+    .top-nav-link.active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Spotlight surface mixin */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(212, 175, 110, 0.11),
+        transparent 45%
+      );
+    }
+
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+
+    /* Hero Executive Masthead */
+    .hero {
+      margin-top: 22px;
+      background: var(--bg-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-accent {
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.75;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .crest-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crest {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, #16223d 0%, #091020 65%, #1d2c4d 100%);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .crest::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 20px;
+      border: 1px dashed rgba(212, 175, 110, 0.36);
+      pointer-events: none;
+    }
+
+    .crest-letters {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f3e2bc 0%, #d4af6e 55%, #b88b3d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .live-clock {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-dim);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-text {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+
+    html[dir="rtl"] .eyebrow {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    h1.hero-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 4.4vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text-ivory);
+    }
+
+    .hero-role {
+      margin: 8px 0 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .hero-bio {
+      margin: 14px 0 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.68;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.15s;
+    }
+
+    .meta-item:hover {
+      color: var(--accent-text);
+    }
+
+    .meta-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* KPI Bento Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Primary Actions */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      transition: transform 0.16s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 55%, var(--accent-hover) 100%);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #efd7a8 0%, var(--accent-light) 55%, var(--accent) 100%);
+      border-color: var(--accent-light);
+      color: var(--accent-ink);
+      box-shadow: 0 12px 32px rgba(212, 175, 110, 0.28);
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Jump Pills (mobile / tablet) */
+    .quick-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      color: var(--accent-text);
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 44px;
+      scroll-margin-top: 112px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    html[dir="rtl"] .section-kicker {
+      font-family: var(--font-sans);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.16s;
+    }
+
+    .chip:hover {
+      border-color: var(--border-gold);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(212, 175, 110, 0.12);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 310px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px;
+      padding-inline-start: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-box svg {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 13px;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    /* Work Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
+      transition: border-color 0.22s, transform 0.2s, background 0.22s, box-shadow 0.22s;
+    }
+
+    .card:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    html[dir="rtl"] .badge {
+      font-family: var(--font-sans);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .badge-gold {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--border-gold);
+    }
+
+    .card-title {
+      margin: 10px 0 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-ivory);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+      font-weight: 600;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent-text);
+      transition: transform 0.16s, opacity 0.16s;
+    }
+
+    .text-link:hover {
+      opacity: 0.9;
+      transform: translateX(2px);
+    }
+
+    html[dir="rtl"] .text-link:hover {
+      transform: translateX(-2px);
+    }
+
+    /* Products Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .product-item {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: border-color 0.2s, background 0.2s, transform 0.18s;
+    }
+
+    .product-item:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .product-item.flagship-item {
+      border-color: var(--border-gold);
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .product-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .product-num.flagship {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+    }
+
+    .product-text {
+      min-width: 0;
+    }
+
+    .product-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .product-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .price-tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      padding: 5px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Reach Me / Official Links Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: border-color 0.2s, background 0.2s, transform 0.16s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .contact-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-copy {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .mini-copy:hover {
+      color: var(--accent-text);
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+    }
+
+    .mini-copy svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Keep Card / QR Section */
+    .qr-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow);
+    }
+
+    .qr-frame-outer {
+      padding: 8px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(212, 175, 110, 0.35), rgba(212, 175, 110, 0.08));
+      flex-shrink: 0;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 164px;
+      height: 164px;
+    }
+
+    .qr-frame canvas,
+    .qr-frame img,
+    .qr-frame svg {
+      width: 140px !important;
+      height: 140px !important;
+      display: block;
+    }
+
+    .qr-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qr-info h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .qr-info p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* Luxury 3D Flip Physical Card Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-ivory);
+    }
+
+    .flip-scene {
+      perspective: 1200px;
+      width: 100%;
+      aspect-ratio: 1.75 / 1;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(212, 175, 110, 0.45);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(212, 175, 110, 0.22), transparent 45%),
+        linear-gradient(145deg, #070d1a 0%, #0f1b33 58%, #091324 100%);
+      color: #f8fafc;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .flip-face::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 110, 0.18);
+      pointer-events: none;
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .card-print-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f6e7c6 0%, #d4af6e 60%, #b88b3d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+
+    .card-print-role {
+      font-size: 0.79rem;
+      color: #d7e0ed;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .card-print-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 0.71rem;
+      color: #b7c4d8;
+      gap: 8px;
+      font-family: var(--font-mono);
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-qr {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 11px;
+      border: 2px solid rgba(212, 175, 110, 0.55);
+      width: 98px;
+      height: 98px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-qr svg, .modal-qr img, .modal-qr canvas {
+      width: 80px !important;
+      height: 80px !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-elevated);
+      color: var(--accent-text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .topbar-nav {
+        display: none;
+      }
+      .quick-nav {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .hero {
+        padding: 24px 20px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .crest-wrap {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .crest {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+      }
+      .crest-letters {
+        font-size: 1.65rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .work-grid,
+      .product-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-panel {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px;
+      }
+      .qr-actions {
+        justify-content: center;
+      }
+      .btn-text-hide-sm {
+        display: none;
+      }
+    }
+
+    @media print {
+      .ambient-bg, .topbar-wrap, .quick-nav, .controls-bar, .cta-row, .mini-copy, footer, .toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0b162c !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero, .card, .product-item, .contact-card, .qr-panel {
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        border-color: #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0b162c !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Layered Executive Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb"></div>
+  </div>
+
+  <!-- Floating Glass Topbar -->
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AZ</div>
+        <div class="brand-meta">
+          <span class="brand-name" data-i18n="brandName">Aly Zopair</span>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="statusText">Available for custom systems</span>
+          </span>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#work" class="top-nav-link active" data-i18n="navWork">Work</a>
+        <a href="#products" class="top-nav-link" data-i18n="navProducts">Products</a>
+        <a href="#contact" class="top-nav-link" data-i18n="navContact">Links</a>
+        <a href="#share" class="top-nav-link" data-i18n="navShare">QR</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cardModalBtn" class="icon-btn" type="button" aria-label="Preview printable card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          <span class="btn-text-hide-sm" data-i18n="cardBtn">Card</span>
+        </button>
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Toggle language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span id="langLabel">عربي</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- Hero Executive Masthead -->
+    <section class="hero spotlight" aria-label="Profile overview">
+      <div class="hero-top-accent" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="crest-wrap">
+          <div class="crest" aria-hidden="true">
+            <span class="crest-letters">AZ</span>
+          </div>
+          <span class="live-clock" id="localClock" dir="ltr">Ismailia · 16:39</span>
+        </div>
+
+        <div class="hero-text">
+          <span class="eyebrow" data-i18n="eyebrow">Zero-Server · Offline-First · Engineering</span>
+          <h1 class="hero-name" data-i18n="heroName">Aly Zopair</h1>
+          <p class="hero-role" data-i18n="heroRole">Independent Software Developer — Custom Systems, Automation &amp; Offline Tools</p>
+          <p class="hero-bio" data-i18n="heroBio">I build complete working systems as single files that run with no server and no subscription: one HTML file, opened on any machine, offline, with the data never leaving it.</p>
+          <div class="hero-meta-row">
+            <a class="meta-item" href="mailto:zopairaly@gmail.com" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>zopairaly@gmail.com</span>
+            </a>
+            <a class="meta-item" href="tel:+201278310493" dir="ltr" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+20 127 831 0493</span>
+            </a>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span data-i18n="location">Ismailia, Egypt</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Bento Strip -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value">30+</span>
+          <span class="stat-label" data-i18n="statTools">Tested HTML tools</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">373</span>
+          <span class="stat-label" data-i18n="statTests">Passing unit tests</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">39,153</span>
+          <span class="stat-label" data-i18n="statRows">UN Comtrade rows</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">2000</span>
+          <span class="stat-label" data-i18n="statSince">Coding since</span>
+        </div>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/201278310493" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span data-i18n="ctaWhatsapp">WhatsApp me</span>
+        </a>
+        <button id="saveVcfBtn" class="btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span data-i18n="ctaSave">Save contact</span>
+        </button>
+        <button id="copyLinkBtn" class="btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span data-i18n="ctaCopy">Copy link</span>
+        </button>
+        <a class="btn" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span data-i18n="ctaPortfolio">Portfolio</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Mobile Quick Pills -->
+    <nav class="quick-nav" aria-label="Sections">
+      <a href="#work" class="nav-pill active" data-i18n="navWork">Work</a>
+      <a href="#products" class="nav-pill" data-i18n="navProducts">Products</a>
+      <a href="#contact" class="nav-pill" data-i18n="navContact">Links</a>
+      <a href="#share" class="nav-pill" data-i18n="navShare">QR</a>
+    </nav>
+
+    <!-- Selected Work -->
+    <section id="work" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="workKicker">01 · Portfolio Showcase</span>
+          <h2 class="section-title" data-i18n="workTitle">Selected work</h2>
+          <p class="section-subtitle" data-i18n="workSub">Reproducible systems with tests, evidence, and zero-server architecture.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-row" id="workFilters"><button type="button" class="chip active" data-cat="all">All (7)</button><button type="button" class="chip " data-cat="offline">Offline Tools</button><button type="button" class="chip " data-cat="ai">AI &amp; Security</button><button type="button" class="chip " data-cat="business">Business Systems</button><button type="button" class="chip " data-cat="research">Research</button></div>
+      </div>
+
+      <div class="work-grid" id="workGrid"><article class="card spotlight"><div><div class="card-badges"><span class="badge">HTML</span><span class="badge badge-emerald">30 tools tested</span></div><h3 class="card-title">Zero-Server Micro-Tools</h3><p class="card-desc">Thirty small business tools, each one a single HTML file: no build step, no backend, no network request, no telemetry. Built and tested, 373 unit tests plus a rendered check in headless Chrome.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/zero-server-microtools" target="_blank" rel="noopener">View on GitHub ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article><article class="card spotlight"><div><div class="card-badges"><span class="badge">HTML</span><span class="badge badge-emerald">Live demo</span></div><h3 class="card-title">Hotel PMS demo</h3><p class="card-desc">A working hotel front desk in one file: check-in and check-out, direct bookings, room moves, an auto-generated confirmation voucher, night audit, and 17 management reports with line-by-line tax breakdown, in Arabic and English.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/hotel-pms-demo" target="_blank" rel="noopener">View on GitHub ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article><article class="card spotlight"><div><div class="card-badges"><span class="badge">Python</span><span class="badge badge-emerald">Research</span></div><h3 class="card-title">Egypt industrial gaps research</h3><p class="card-desc">An evidence base on Egypt’s import dependence, substitution capacity and export opportunity: 39,153 rows of UN Comtrade data for 2020-2024, every figure carrying its source id, reference year and confidence level, feeding a policy paper.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/Egypt-Industrial-Gaps-Research" target="_blank" rel="noopener">View on GitHub ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article><article class="card spotlight"><div><div class="card-badges"><span class="badge">JavaScript</span><span class="badge badge-emerald">MIT</span></div><h3 class="card-title">AEGIS-Evidence</h3><p class="card-desc">Cryptographic execution receipts for AI agents: every tool call emits an ECDSA P-256 signed receipt, the receipts hash-chain, and one altered character breaks verification at that exact step. Open spec, zero dependencies, live verifier.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/AEGIS-Evidence" target="_blank" rel="noopener">View on GitHub ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article><article class="card spotlight"><div><div class="card-badges"><span class="badge">JavaScript / Node</span><span class="badge badge-emerald">Proof of concept</span></div><h3 class="card-title">ZForge</h3><p class="card-desc">An engineering platform that turns a plain request into a reviewable plan, runs bounded work in a workspace, and returns an inspectable result, using GitHub Actions as the runner so it needs no paid API or always-on server.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/ZForge" target="_blank" rel="noopener">View on GitHub ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article><article class="card spotlight"><div><div class="card-badges"><span class="badge">Python</span><span class="badge badge-emerald">8 work samples</span></div><h3 class="card-title">Zubair Engineering Lab</h3><p class="card-desc">A portfolio control plane: eight reproducible work samples with source, synthetic fixtures and acceptance tests, plus a capability map that separates proven, partly proven and untested work.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/Zubair-Engineering-Lab" target="_blank" rel="noopener">Open repository ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article><article class="card spotlight"><div><div class="card-badges"><span class="badge">Python / Excel</span><span class="badge badge-emerald">5 systems</span></div><h3 class="card-title">Arabic Excel systems</h3><p class="card-desc">Five complete Arabic right-to-left Excel systems for local businesses: school administration, attendance, payroll, sales and inventory, generated with openpyxl, with KPI dashboards and formulas re-checked by LibreOffice in CI.</p></div><div class="card-footer"><a class="text-link" href="https://github.com/zopair/arabic-excel-systems" target="_blank" rel="noopener">View on GitHub ↗</a><a class="text-link" style="color:var(--text-dim);font-weight:500;" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener">Portfolio</a></div></article></div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="productsKicker">02 · Digital Catalog</span>
+          <h2 class="section-title" data-i18n="productsTitle">Products</h2>
+          <p class="section-subtitle" data-i18n="productsSub">Ready-to-use offline micro-tools and compliance packs on Gumroad.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-row" id="productFilters"><button type="button" class="chip active" data-cat="all">All (16)</button><button type="button" class="chip " data-cat="micro">Micro-Tools · $39</button><button type="button" class="chip " data-cat="pack">Flagship Packs</button></div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="productSearch" type="search" placeholder="Search tools or packs..." data-i18n-placeholder="searchPlaceholder">
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-pii-redactor" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">01</span><div class="product-text"><div class="product-name">Redact</div><div class="product-sub">offline PII redactor</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-crm-dedupe" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">02</span><div class="product-text"><div class="product-name">Dupe</div><div class="product-sub">CRM duplicate finder</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-vector-db-sizing" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">03</span><div class="product-text"><div class="product-name">Vector</div><div class="product-sub">vector database sizing and cost</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-offboarding-checklist" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">04</span><div class="product-text"><div class="product-name">Exit</div><div class="product-sub">offboarding access revocation checklist</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-meeting-actions" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">05</span><div class="product-text"><div class="product-name">Actions</div><div class="product-sub">meeting notes to action items</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-k8s-yaml-lint" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">06</span><div class="product-text"><div class="product-name">Manifest</div><div class="product-sub">Kubernetes YAML security linter</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-cloud-waste" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">07</span><div class="product-text"><div class="product-name">Idle</div><div class="product-sub">cloud waste finder</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-invoice-po-check" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">08</span><div class="product-text"><div class="product-name">Match</div><div class="product-sub">invoice and purchase order checker</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-schema-drift" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">09</span><div class="product-text"><div class="product-name">Drift</div><div class="product-sub">schema drift detector</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item spotlight" href="https://zopair.gumroad.com/l/zopair-saas-sprawl-audit" target="_blank" rel="noopener"><div class="product-info"><span class="product-num">10</span><div class="product-text"><div class="product-name">Sprawl</div><div class="product-sub">SaaS subscription audit</div></div></div><span class="price-tag" dir="ltr">$39</span></a><a class="product-item flagship-item spotlight" href="https://zopair.gumroad.com/l/digital-shield" target="_blank" rel="noopener"><div class="product-info"><span class="product-num flagship">P1</span><div class="product-text"><div class="product-name">ZOPAIR Digital Shield</div><div class="product-sub">offline file encryptor</div></div></div><span class="price-tag" dir="ltr">$100</span></a><a class="product-item flagship-item spotlight" href="https://zopair.gumroad.com/l/pufmfd" target="_blank" rel="noopener"><div class="product-info"><span class="product-num flagship">P2</span><div class="product-text"><div class="product-name">Separate Ledgers</div><div class="product-sub">budget and profit pack</div></div></div><span class="price-tag" dir="ltr">$100</span></a><a class="product-item flagship-item spotlight" href="https://zopair.gumroad.com/l/mizan-en" target="_blank" rel="noopener"><div class="product-info"><span class="product-num flagship">P3</span><div class="product-text"><div class="product-name">Mizan sales analyzer (EN)</div><div class="product-sub">sales intelligence edition</div></div></div><span class="price-tag" dir="ltr">$100</span></a><a class="product-item flagship-item spotlight" href="https://zopair.gumroad.com/l/jumwtt" target="_blank" rel="noopener"><div class="product-info"><span class="product-num flagship">P4</span><div class="product-text"><div class="product-name">ميزان - نظام تحليل أرباح المتاجر</div><div class="product-sub">Arabic e-commerce edition</div></div></div><span class="price-tag" dir="ltr">$100</span></a><a class="product-item flagship-item spotlight" href="https://zopair.gumroad.com/l/aegis-evidence-enterprise" target="_blank" rel="noopener"><div class="product-info"><span class="product-num flagship">P5</span><div class="product-text"><div class="product-name">AEGIS Evidence Enterprise</div><div class="product-sub">enterprise audit and governance pack</div></div></div><span class="price-tag" dir="ltr">$149</span></a><a class="product-item flagship-item spotlight" href="https://zopair.gumroad.com/l/aegis-evidence-starter" target="_blank" rel="noopener"><div class="product-info"><span class="product-num flagship">P6</span><div class="product-text"><div class="product-name">AEGIS Evidence Starter</div><div class="product-sub">starter compliance pack</div></div></div><span class="price-tag" dir="ltr">$29</span></a></div>
+    </section>
+
+    <!-- Reach Me & Official Links -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="contactKicker">03 · Verified Channels</span>
+          <h2 class="section-title" data-i18n="contactTitle">Reach me &amp; Official Links</h2>
+          <p class="section-subtitle" data-i18n="contactSub">Direct channels — tap to open or copy instantly.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid" id="contactGrid"><div class="contact-card spotlight"><a class="contact-main" href="https://wa.me/201278310493" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">WhatsApp</div><div class="contact-value">Message me directly</div></div></a></div><div class="contact-card spotlight"><a class="contact-main" href="mailto:zopairaly@gmail.com" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">Email</div><div class="contact-value" dir="ltr">zopairaly@gmail.com</div></div></a><button type="button" class="mini-copy" data-copy-idx="1" aria-label="Copy zopairaly@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="mailto:alyzopairaly@gmail.com" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">Email, second</div><div class="contact-value" dir="ltr">alyzopairaly@gmail.com</div></div></a><button type="button" class="mini-copy" data-copy-idx="2" aria-label="Copy alyzopairaly@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="tel:+201278310493" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">Phone</div><div class="contact-value" dir="ltr">+20 127 831 0493</div></div></a><button type="button" class="mini-copy" data-copy-idx="3" aria-label="Copy +20 127 831 0493"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="https://github.com/zopair" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">GitHub</div><div class="contact-value" dir="ltr">github.com/zopair</div></div></a><button type="button" class="mini-copy" data-copy-idx="4" aria-label="Copy github.com/zopair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="https://www.linkedin.com/in/aly-zopair" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">LinkedIn</div><div class="contact-value" dir="ltr">in/aly-zopair</div></div></a><button type="button" class="mini-copy" data-copy-idx="5" aria-label="Copy in/aly-zopair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="https://zopair.gumroad.com" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">Gumroad store</div><div class="contact-value" dir="ltr">zopair.gumroad.com</div></div></a><button type="button" class="mini-copy" data-copy-idx="6" aria-label="Copy zopair.gumroad.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="https://sites.google.com/view/alyzopair-portfolio" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">Portfolio Gallery</div><div class="contact-value" dir="ltr">sites.google.com/view/alyzopair-portfolio</div></div></a><button type="button" class="mini-copy" data-copy-idx="7" aria-label="Copy sites.google.com/view/alyzopair-portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="https://himalayas.app/@alyzopair" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">Himalayas Profile</div><div class="contact-value" dir="ltr">himalayas.app/@alyzopair</div></div></a><button type="button" class="mini-copy" data-copy-idx="8" aria-label="Copy himalayas.app/@alyzopair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><div class="contact-card spotlight"><a class="contact-main" href="https://x.com/AZopair" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733-16z"></path><path d="M4 20l6.768-6.768m2.46-2.46L20 4"></path></svg></span><div style="min-width:0;flex:1;"><div class="contact-label">X</div><div class="contact-value" dir="ltr">@AZopair</div></div></a><button type="button" class="mini-copy" data-copy-idx="9" aria-label="Copy @AZopair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div>
+    </section>
+
+    <!-- Keep this card / QR -->
+    <section id="share" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="shareKicker">04 · Save &amp; Share</span>
+          <h2 class="section-title" data-i18n="shareTitle">Keep this card</h2>
+        </div>
+      </div>
+
+      <div class="qr-panel spotlight">
+        <div class="qr-frame-outer">
+          <div class="qr-frame" id="qrMain" aria-label="QR code for https://zopair.github.io/business-card/"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 116 116" preserveAspectRatio="xMinYMin meet" style="width: 140px; height: 140px;"><rect width="100%" height="100%" fill="white" cx="0" cy="0"></rect><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M32,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M64,0l4,0 0,4 -4,0 0,-4z M68,0l4,0 0,4 -4,0 0,-4z M72,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M80,0l4,0 0,4 -4,0 0,-4z M88,0l4,0 0,4 -4,0 0,-4z M92,0l4,0 0,4 -4,0 0,-4z M96,0l4,0 0,4 -4,0 0,-4z M100,0l4,0 0,4 -4,0 0,-4z M104,0l4,0 0,4 -4,0 0,-4z M108,0l4,0 0,4 -4,0 0,-4z M112,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M32,4l4,0 0,4 -4,0 0,-4z M36,4l4,0 0,4 -4,0 0,-4z M48,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M56,4l4,0 0,4 -4,0 0,-4z M64,4l4,0 0,4 -4,0 0,-4z M68,4l4,0 0,4 -4,0 0,-4z M80,4l4,0 0,4 -4,0 0,-4z M88,4l4,0 0,4 -4,0 0,-4z M112,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M48,8l4,0 0,4 -4,0 0,-4z M52,8l4,0 0,4 -4,0 0,-4z M64,8l4,0 0,4 -4,0 0,-4z M72,8l4,0 0,4 -4,0 0,-4z M80,8l4,0 0,4 -4,0 0,-4z M88,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M100,8l4,0 0,4 -4,0 0,-4z M104,8l4,0 0,4 -4,0 0,-4z M112,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M48,12l4,0 0,4 -4,0 0,-4z M52,12l4,0 0,4 -4,0 0,-4z M56,12l4,0 0,4 -4,0 0,-4z M60,12l4,0 0,4 -4,0 0,-4z M68,12l4,0 0,4 -4,0 0,-4z M76,12l4,0 0,4 -4,0 0,-4z M88,12l4,0 0,4 -4,0 0,-4z M96,12l4,0 0,4 -4,0 0,-4z M100,12l4,0 0,4 -4,0 0,-4z M104,12l4,0 0,4 -4,0 0,-4z M112,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M36,16l4,0 0,4 -4,0 0,-4z M40,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M56,16l4,0 0,4 -4,0 0,-4z M60,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M76,16l4,0 0,4 -4,0 0,-4z M80,16l4,0 0,4 -4,0 0,-4z M88,16l4,0 0,4 -4,0 0,-4z M96,16l4,0 0,4 -4,0 0,-4z M100,16l4,0 0,4 -4,0 0,-4z M104,16l4,0 0,4 -4,0 0,-4z M112,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M36,20l4,0 0,4 -4,0 0,-4z M40,20l4,0 0,4 -4,0 0,-4z M48,20l4,0 0,4 -4,0 0,-4z M52,20l4,0 0,4 -4,0 0,-4z M56,20l4,0 0,4 -4,0 0,-4z M68,20l4,0 0,4 -4,0 0,-4z M72,20l4,0 0,4 -4,0 0,-4z M76,20l4,0 0,4 -4,0 0,-4z M88,20l4,0 0,4 -4,0 0,-4z M112,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M92,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M100,24l4,0 0,4 -4,0 0,-4z M104,24l4,0 0,4 -4,0 0,-4z M108,24l4,0 0,4 -4,0 0,-4z M112,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M44,28l4,0 0,4 -4,0 0,-4z M48,28l4,0 0,4 -4,0 0,-4z M56,28l4,0 0,4 -4,0 0,-4z M60,28l4,0 0,4 -4,0 0,-4z M68,28l4,0 0,4 -4,0 0,-4z M72,28l4,0 0,4 -4,0 0,-4z M76,28l4,0 0,4 -4,0 0,-4z M80,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M8,32l4,0 0,4 -4,0 0,-4z M12,32l4,0 0,4 -4,0 0,-4z M20,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M28,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M40,32l4,0 0,4 -4,0 0,-4z M44,32l4,0 0,4 -4,0 0,-4z M64,32l4,0 0,4 -4,0 0,-4z M68,32l4,0 0,4 -4,0 0,-4z M76,32l4,0 0,4 -4,0 0,-4z M88,32l4,0 0,4 -4,0 0,-4z M100,32l4,0 0,4 -4,0 0,-4z M108,32l4,0 0,4 -4,0 0,-4z M112,32l4,0 0,4 -4,0 0,-4z M8,36l4,0 0,4 -4,0 0,-4z M12,36l4,0 0,4 -4,0 0,-4z M16,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M32,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M48,36l4,0 0,4 -4,0 0,-4z M52,36l4,0 0,4 -4,0 0,-4z M64,36l4,0 0,4 -4,0 0,-4z M68,36l4,0 0,4 -4,0 0,-4z M72,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M80,36l4,0 0,4 -4,0 0,-4z M84,36l4,0 0,4 -4,0 0,-4z M88,36l4,0 0,4 -4,0 0,-4z M92,36l4,0 0,4 -4,0 0,-4z M96,36l4,0 0,4 -4,0 0,-4z M112,36l4,0 0,4 -4,0 0,-4z M8,40l4,0 0,4 -4,0 0,-4z M20,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M48,40l4,0 0,4 -4,0 0,-4z M52,40l4,0 0,4 -4,0 0,-4z M64,40l4,0 0,4 -4,0 0,-4z M72,40l4,0 0,4 -4,0 0,-4z M88,40l4,0 0,4 -4,0 0,-4z M104,40l4,0 0,4 -4,0 0,-4z M108,40l4,0 0,4 -4,0 0,-4z M0,44l4,0 0,4 -4,0 0,-4z M4,44l4,0 0,4 -4,0 0,-4z M12,44l4,0 0,4 -4,0 0,-4z M16,44l4,0 0,4 -4,0 0,-4z M36,44l4,0 0,4 -4,0 0,-4z M40,44l4,0 0,4 -4,0 0,-4z M44,44l4,0 0,4 -4,0 0,-4z M52,44l4,0 0,4 -4,0 0,-4z M56,44l4,0 0,4 -4,0 0,-4z M72,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M80,44l4,0 0,4 -4,0 0,-4z M84,44l4,0 0,4 -4,0 0,-4z M88,44l4,0 0,4 -4,0 0,-4z M112,44l4,0 0,4 -4,0 0,-4z M12,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M40,48l4,0 0,4 -4,0 0,-4z M44,48l4,0 0,4 -4,0 0,-4z M68,48l4,0 0,4 -4,0 0,-4z M80,48l4,0 0,4 -4,0 0,-4z M100,48l4,0 0,4 -4,0 0,-4z M104,48l4,0 0,4 -4,0 0,-4z M0,52l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M28,52l4,0 0,4 -4,0 0,-4z M32,52l4,0 0,4 -4,0 0,-4z M48,52l4,0 0,4 -4,0 0,-4z M52,52l4,0 0,4 -4,0 0,-4z M56,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M68,52l4,0 0,4 -4,0 0,-4z M76,52l4,0 0,4 -4,0 0,-4z M84,52l4,0 0,4 -4,0 0,-4z M88,52l4,0 0,4 -4,0 0,-4z M104,52l4,0 0,4 -4,0 0,-4z M108,52l4,0 0,4 -4,0 0,-4z M112,52l4,0 0,4 -4,0 0,-4z M0,56l4,0 0,4 -4,0 0,-4z M8,56l4,0 0,4 -4,0 0,-4z M12,56l4,0 0,4 -4,0 0,-4z M20,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M28,56l4,0 0,4 -4,0 0,-4z M32,56l4,0 0,4 -4,0 0,-4z M36,56l4,0 0,4 -4,0 0,-4z M48,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M68,56l4,0 0,4 -4,0 0,-4z M76,56l4,0 0,4 -4,0 0,-4z M88,56l4,0 0,4 -4,0 0,-4z M104,56l4,0 0,4 -4,0 0,-4z M108,56l4,0 0,4 -4,0 0,-4z M112,56l4,0 0,4 -4,0 0,-4z M8,60l4,0 0,4 -4,0 0,-4z M16,60l4,0 0,4 -4,0 0,-4z M28,60l4,0 0,4 -4,0 0,-4z M32,60l4,0 0,4 -4,0 0,-4z M36,60l4,0 0,4 -4,0 0,-4z M44,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M52,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M84,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M108,60l4,0 0,4 -4,0 0,-4z M20,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M32,64l4,0 0,4 -4,0 0,-4z M36,64l4,0 0,4 -4,0 0,-4z M44,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M64,64l4,0 0,4 -4,0 0,-4z M72,64l4,0 0,4 -4,0 0,-4z M76,64l4,0 0,4 -4,0 0,-4z M80,64l4,0 0,4 -4,0 0,-4z M96,64l4,0 0,4 -4,0 0,-4z M100,64l4,0 0,4 -4,0 0,-4z M108,64l4,0 0,4 -4,0 0,-4z M8,68l4,0 0,4 -4,0 0,-4z M20,68l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M40,68l4,0 0,4 -4,0 0,-4z M52,68l4,0 0,4 -4,0 0,-4z M60,68l4,0 0,4 -4,0 0,-4z M72,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M92,68l4,0 0,4 -4,0 0,-4z M100,68l4,0 0,4 -4,0 0,-4z M104,68l4,0 0,4 -4,0 0,-4z M108,68l4,0 0,4 -4,0 0,-4z M0,72l4,0 0,4 -4,0 0,-4z M8,72l4,0 0,4 -4,0 0,-4z M12,72l4,0 0,4 -4,0 0,-4z M16,72l4,0 0,4 -4,0 0,-4z M20,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M32,72l4,0 0,4 -4,0 0,-4z M60,72l4,0 0,4 -4,0 0,-4z M64,72l4,0 0,4 -4,0 0,-4z M88,72l4,0 0,4 -4,0 0,-4z M92,72l4,0 0,4 -4,0 0,-4z M104,72l4,0 0,4 -4,0 0,-4z M8,76l4,0 0,4 -4,0 0,-4z M20,76l4,0 0,4 -4,0 0,-4z M28,76l4,0 0,4 -4,0 0,-4z M32,76l4,0 0,4 -4,0 0,-4z M36,76l4,0 0,4 -4,0 0,-4z M40,76l4,0 0,4 -4,0 0,-4z M60,76l4,0 0,4 -4,0 0,-4z M68,76l4,0 0,4 -4,0 0,-4z M72,76l4,0 0,4 -4,0 0,-4z M88,76l4,0 0,4 -4,0 0,-4z M96,76l4,0 0,4 -4,0 0,-4z M104,76l4,0 0,4 -4,0 0,-4z M4,80l4,0 0,4 -4,0 0,-4z M8,80l4,0 0,4 -4,0 0,-4z M16,80l4,0 0,4 -4,0 0,-4z M20,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M28,80l4,0 0,4 -4,0 0,-4z M40,80l4,0 0,4 -4,0 0,-4z M44,80l4,0 0,4 -4,0 0,-4z M52,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M72,80l4,0 0,4 -4,0 0,-4z M76,80l4,0 0,4 -4,0 0,-4z M80,80l4,0 0,4 -4,0 0,-4z M84,80l4,0 0,4 -4,0 0,-4z M88,80l4,0 0,4 -4,0 0,-4z M92,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M100,80l4,0 0,4 -4,0 0,-4z M104,80l4,0 0,4 -4,0 0,-4z M32,84l4,0 0,4 -4,0 0,-4z M36,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M56,84l4,0 0,4 -4,0 0,-4z M64,84l4,0 0,4 -4,0 0,-4z M76,84l4,0 0,4 -4,0 0,-4z M80,84l4,0 0,4 -4,0 0,-4z M96,84l4,0 0,4 -4,0 0,-4z M100,84l4,0 0,4 -4,0 0,-4z M104,84l4,0 0,4 -4,0 0,-4z M108,84l4,0 0,4 -4,0 0,-4z M112,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M4,88l4,0 0,4 -4,0 0,-4z M8,88l4,0 0,4 -4,0 0,-4z M12,88l4,0 0,4 -4,0 0,-4z M16,88l4,0 0,4 -4,0 0,-4z M20,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M32,88l4,0 0,4 -4,0 0,-4z M40,88l4,0 0,4 -4,0 0,-4z M44,88l4,0 0,4 -4,0 0,-4z M52,88l4,0 0,4 -4,0 0,-4z M64,88l4,0 0,4 -4,0 0,-4z M76,88l4,0 0,4 -4,0 0,-4z M80,88l4,0 0,4 -4,0 0,-4z M88,88l4,0 0,4 -4,0 0,-4z M96,88l4,0 0,4 -4,0 0,-4z M100,88l4,0 0,4 -4,0 0,-4z M108,88l4,0 0,4 -4,0 0,-4z M0,92l4,0 0,4 -4,0 0,-4z M24,92l4,0 0,4 -4,0 0,-4z M32,92l4,0 0,4 -4,0 0,-4z M36,92l4,0 0,4 -4,0 0,-4z M40,92l4,0 0,4 -4,0 0,-4z M72,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M96,92l4,0 0,4 -4,0 0,-4z M100,92l4,0 0,4 -4,0 0,-4z M108,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M8,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M16,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M36,96l4,0 0,4 -4,0 0,-4z M56,96l4,0 0,4 -4,0 0,-4z M60,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M80,96l4,0 0,4 -4,0 0,-4z M84,96l4,0 0,4 -4,0 0,-4z M88,96l4,0 0,4 -4,0 0,-4z M92,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z M104,96l4,0 0,4 -4,0 0,-4z M0,100l4,0 0,4 -4,0 0,-4z M8,100l4,0 0,4 -4,0 0,-4z M12,100l4,0 0,4 -4,0 0,-4z M16,100l4,0 0,4 -4,0 0,-4z M24,100l4,0 0,4 -4,0 0,-4z M32,100l4,0 0,4 -4,0 0,-4z M36,100l4,0 0,4 -4,0 0,-4z M44,100l4,0 0,4 -4,0 0,-4z M48,100l4,0 0,4 -4,0 0,-4z M56,100l4,0 0,4 -4,0 0,-4z M60,100l4,0 0,4 -4,0 0,-4z M64,100l4,0 0,4 -4,0 0,-4z M76,100l4,0 0,4 -4,0 0,-4z M80,100l4,0 0,4 -4,0 0,-4z M84,100l4,0 0,4 -4,0 0,-4z M92,100l4,0 0,4 -4,0 0,-4z M96,100l4,0 0,4 -4,0 0,-4z M100,100l4,0 0,4 -4,0 0,-4z M112,100l4,0 0,4 -4,0 0,-4z M0,104l4,0 0,4 -4,0 0,-4z M8,104l4,0 0,4 -4,0 0,-4z M12,104l4,0 0,4 -4,0 0,-4z M16,104l4,0 0,4 -4,0 0,-4z M24,104l4,0 0,4 -4,0 0,-4z M32,104l4,0 0,4 -4,0 0,-4z M40,104l4,0 0,4 -4,0 0,-4z M44,104l4,0 0,4 -4,0 0,-4z M52,104l4,0 0,4 -4,0 0,-4z M56,104l4,0 0,4 -4,0 0,-4z M64,104l4,0 0,4 -4,0 0,-4z M76,104l4,0 0,4 -4,0 0,-4z M80,104l4,0 0,4 -4,0 0,-4z M92,104l4,0 0,4 -4,0 0,-4z M104,104l4,0 0,4 -4,0 0,-4z M112,104l4,0 0,4 -4,0 0,-4z M0,108l4,0 0,4 -4,0 0,-4z M24,108l4,0 0,4 -4,0 0,-4z M36,108l4,0 0,4 -4,0 0,-4z M40,108l4,0 0,4 -4,0 0,-4z M52,108l4,0 0,4 -4,0 0,-4z M64,108l4,0 0,4 -4,0 0,-4z M80,108l4,0 0,4 -4,0 0,-4z M100,108l4,0 0,4 -4,0 0,-4z M108,108l4,0 0,4 -4,0 0,-4z M0,112l4,0 0,4 -4,0 0,-4z M4,112l4,0 0,4 -4,0 0,-4z M8,112l4,0 0,4 -4,0 0,-4z M12,112l4,0 0,4 -4,0 0,-4z M16,112l4,0 0,4 -4,0 0,-4z M20,112l4,0 0,4 -4,0 0,-4z M24,112l4,0 0,4 -4,0 0,-4z M32,112l4,0 0,4 -4,0 0,-4z M36,112l4,0 0,4 -4,0 0,-4z M48,112l4,0 0,4 -4,0 0,-4z M52,112l4,0 0,4 -4,0 0,-4z M60,112l4,0 0,4 -4,0 0,-4z M72,112l4,0 0,4 -4,0 0,-4z M76,112l4,0 0,4 -4,0 0,-4z M80,112l4,0 0,4 -4,0 0,-4z M84,112l4,0 0,4 -4,0 0,-4z M88,112l4,0 0,4 -4,0 0,-4z M92,112l4,0 0,4 -4,0 0,-4z M96,112l4,0 0,4 -4,0 0,-4z M100,112l4,0 0,4 -4,0 0,-4z M108,112l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"></path></svg></div>
+        </div>
+        <div class="qr-info">
+          <h3 data-i18n="qrHeading">Scan, save, or share</h3>
+          <p data-i18n="qrDesc">The QR code opens this page. The contact file adds name, phone, email and verified links to any phone or address book, with no app required.</p>
+          <div class="qr-actions">
+            <button id="saveVcfBtn2" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span data-i18n="ctaSaveVcf">Download vCard (.vcf)</span>
+            </button>
+            <button id="copyLinkBtn2" class="btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span data-i18n="ctaCopy">Copy link</span>
+            </button>
+            <button id="printBtn" class="btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span data-i18n="ctaPrint">Print</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="footerCopy">© 2026 Aly Hussein Zopair</span>
+      <span data-i18n="footerTag">Ismailia, Egypt · single-file systems</span>
+    </footer>
+  </main>
+
+  <!-- Printable Card Preview Modal -->
+  <div id="cardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title" data-i18n="modalTitle">Executive Business Card (tap to flip)</h3>
+        <button id="closeModalBtn" class="mini-copy" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div id="flipScene" class="flip-scene" title="Click to flip">
+        <div id="flipCard" class="flip-card">
+          <div class="flip-face front">
+            <div>
+              <div class="card-print-name" data-i18n="heroName">Aly Zopair</div>
+              <div class="card-print-role" data-i18n="cardFrontRole">Custom Systems · Automation · Offline Tools</div>
+            </div>
+            <div class="card-print-bottom" dir="ltr">
+              <span>zopairaly@gmail.com<br>+20 127 831 0493</span>
+              <span style="text-align:right">github.com/zopair<br>Ismailia, Egypt</span>
+            </div>
+          </div>
+          <div class="flip-face back">
+            <div class="modal-qr" id="qrModal"></div>
+            <div style="position:relative;z-index:1;">
+              <div style="font-weight:800;font-size:1rem;margin-bottom:4px;color:#f3e2bc;" data-i18n="cardBackTitle">Scan to open</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;line-height:1.48;" data-i18n="cardBackDesc">Single-file systems that run offline with zero servers and zero subscriptions.</div>
+              <div style="font-size:0.7rem;color:#d4af6e;margin-top:8px;font-family:var(--font-mono);" dir="ltr">zopair.github.io/business-card</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button id="flipBtn" class="btn" type="button" data-i18n="btnFlip">Flip card</button>
+        <button id="modalSaveBtn" class="btn btn-primary" type="button" data-i18n="ctaSave">Save contact</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const CARD_URL = 'https://zopair.github.io/business-card/';
+      const GITHUB_URL = 'https://github.com/zopair';
+      const ZUBAIR_LAB_URL = 'https://github.com/zopair/Zubair-Engineering-Lab';
+      const GUMROAD_URL = 'https://zopair.gumroad.com';
+      const PORTFOLIO_URL = 'https://sites.google.com/view/alyzopair-portfolio';
+      const HIMALAYAS_URL = 'https://himalayas.app/@alyzopair';
+
+      const i18n = {
+        en: {
+          brandName: 'Aly Zopair',
+          statusText: 'Available for custom systems',
+          cardBtn: 'Card',
+          eyebrow: 'Zero-Server · Offline-First · Engineering',
+          heroName: 'Aly Zopair',
+          heroRole: 'Independent Software Developer — Custom Systems, Automation & Offline Tools',
+          heroBio: 'I build complete working systems as single files that run with no server and no subscription: one HTML file, opened on any machine, offline, with the data never leaving it.',
+          location: 'Ismailia, Egypt',
+          statTools: 'Tested HTML tools',
+          statTests: 'Passing unit tests',
+          statRows: 'UN Comtrade rows',
+          statSince: 'Coding since',
+          ctaWhatsapp: 'WhatsApp me',
+          ctaSave: 'Save contact',
+          ctaSaveVcf: 'Download vCard (.vcf)',
+          ctaCopy: 'Copy link',
+          ctaPortfolio: 'Portfolio',
+          ctaPrint: 'Print',
+          navWork: 'Work',
+          navProducts: 'Products',
+          navContact: 'Links',
+          navShare: 'QR',
+          workKicker: '01 · Portfolio Showcase',
+          workTitle: 'Selected work',
+          workSub: 'Reproducible systems with tests, evidence, and zero-server architecture.',
+          productsKicker: '02 · Digital Catalog',
+          productsTitle: 'Products',
+          productsSub: 'Ready-to-use offline micro-tools and compliance packs on Gumroad.',
+          searchPlaceholder: 'Search tools or packs...',
+          contactKicker: '03 · Verified Channels',
+          contactTitle: 'Reach me & Official Links',
+          contactSub: 'Direct channels — tap to open or copy instantly.',
+          shareKicker: '04 · Save & Share',
+          shareTitle: 'Keep this card',
+          qrHeading: 'Scan, save, or share',
+          qrDesc: 'The QR code opens this page. The contact file adds name, phone, email and verified links to any phone or address book, with no app required.',
+          footerCopy: '© 2026 Aly Hussein Zopair',
+          footerTag: 'Ismailia, Egypt · single-file systems',
+          modalTitle: 'Executive Business Card (tap to flip)',
+          cardFrontRole: 'Custom Systems · Automation · Offline Tools',
+          cardBackTitle: 'Scan to open',
+          cardBackDesc: 'Single-file systems that run offline with zero servers and zero subscriptions.',
+          btnFlip: 'Flip card',
+          viewOnGithub: 'View on GitHub',
+          viewRepo: 'Open repository',
+          viewOnGumroad: 'Store',
+          noResults: 'No matching items found. Try another keyword.',
+          copiedLink: 'Card link copied!',
+          copiedItem: 'Copied: ',
+          vcfSaved: 'Contact file (.vcf) downloaded!'
+        },
+        ar: {
+          brandName: 'علي زبير',
+          statusText: 'متاح لبناء أنظمة مخصصة',
+          cardBtn: 'البطاقة',
+          eyebrow: 'بدون سيرفر · أوفلاين بالكامل · هندسة برمجيات',
+          heroName: 'علي حسين زبير',
+          heroRole: 'مطوّر برمجيات مستقل — أنظمة مخصصة، أتمتة، وأدوات أوفلاين',
+          heroBio: 'أبني أنظمة عمل متكاملة في ملف واحد يعمل بدون سيرفر وبدون اشتراكات: ملف HTML واحد يفتح على أي جهاز أوفلاين، وبياناتك لا تغادر جهازك أبداً.',
+          location: 'الإسماعيلية، مصر',
+          statTools: 'أداة HTML مختبرة',
+          statTests: 'اختبار وحدة ناجح',
+          statRows: 'صف بيانات UN Comtrade',
+          statSince: 'خبرة برمجية منذ',
+          ctaWhatsapp: 'راسلني واتساب',
+          ctaSave: 'حفظ جهة الاتصال',
+          ctaSaveVcf: 'تحميل البطاقة (vCard)',
+          ctaCopy: 'نسخ الرابط',
+          ctaPortfolio: 'معرض الأعمال',
+          ctaPrint: 'طباعة',
+          navWork: 'الأعمال',
+          navProducts: 'المنتجات',
+          navContact: 'الروابط',
+          navShare: 'QR',
+          workKicker: '01 · معرض الأنظمة',
+          workTitle: 'أعمال مختارة',
+          workSub: 'أنظمة قابلة للتشغيل والتحقق مع اختبارات آلية ومعمارية بدون سيرفر.',
+          productsKicker: '02 · الكتالوج الرقمي',
+          productsTitle: 'المنتجات',
+          productsSub: 'أدوات أوفلاين جاهزة وحزم امتثال متوفرة على Gumroad.',
+          searchPlaceholder: 'ابحث في الأدوات أو الحزم...',
+          contactKicker: '03 · القنوات الرسمية',
+          contactTitle: 'تواصل معي والروابط الرسمية',
+          contactSub: 'قنوات مباشرة وموثّقة — اضغط للفتح أو النسخ الفوري.',
+          shareKicker: '04 · الحفظ والمشاركة',
+          shareTitle: 'احتفظ بالبطاقة',
+          qrHeading: 'امسح، احفظ، أو شارك',
+          qrDesc: 'رمز QR يفتح هذه الصفحة. ملف جهة الاتصال يضيف الاسم والهاتف والبريد والروابط الرسمية مباشرة لهاتفك بدون أي تطبيق إضافي.',
+          footerCopy: '© 2026 علي حسين زبير',
+          footerTag: 'الإسماعيلية، مصر · أنظمة الملف الواحد',
+          modalTitle: 'بطاقة عمل تنفيذية (اضغط للقلب)',
+          cardFrontRole: 'أنظمة مخصصة · أتمتة · أدوات أوفلاين',
+          cardBackTitle: 'امسح لفتح البطاقة',
+          cardBackDesc: 'أنظمة في ملف واحد تعمل أوفلاين بدون سيرفر وبدون اشتراكات.',
+          btnFlip: 'اقلب البطاقة',
+          viewOnGithub: 'عرض على GitHub',
+          viewRepo: 'فتح المستودع',
+          viewOnGumroad: 'المتجر',
+          noResults: 'لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.',
+          copiedLink: 'تم نسخ رابط البطاقة!',
+          copiedItem: 'تم النسخ: ',
+          vcfSaved: 'تم تحميل ملف جهة الاتصال (.vcf)!'
+        }
+      };
+
+      const workCategories = [
+        { id: 'all', en: 'All (7)', ar: 'الكل (7)' },
+        { id: 'offline', en: 'Offline Tools', ar: 'أدوات أوفلاين' },
+        { id: 'ai', en: 'AI & Security', ar: 'الذكاء الاصطناعي والأمان' },
+        { id: 'business', en: 'Business Systems', ar: 'أنظمة أعمال' },
+        { id: 'research', en: 'Research', ar: 'أبحاث' }
+      ];
+
+      const workItems = [
+        {
+          id: 'micro-tools',
+          category: 'offline',
+          title: { en: 'Zero-Server Micro-Tools', ar: 'أدوات Zero-Server المصغّرة' },
+          stack: 'HTML',
+          badge: { en: '30 tools tested', ar: '30 أداة مختبرة' },
+          desc: {
+            en: 'Thirty small business tools, each one a single HTML file: no build step, no backend, no network request, no telemetry. Built and tested, 373 unit tests plus a rendered check in headless Chrome.',
+            ar: 'ثلاثون أداة عملية للأعمال، كل أداة في ملف HTML واحد بدون خطوات بناء أو خادم خلفي أو اتصالات شبكة أو تتبع. مختبرة عبر 373 اختبار وحدة وفحص عرض فعلي في Chrome.'
+          },
+          link: GITHUB_URL,
+          linkKey: 'viewOnGithub'
+        },
+        {
+          id: 'hotel-pms',
+          category: 'business',
+          title: { en: 'Hotel PMS demo', ar: 'نظام إدارة فندق (PMS)' },
+          stack: 'HTML',
+          badge: { en: 'Live demo', ar: 'نسخة تجريبية' },
+          desc: {
+            en: 'A working hotel front desk in one file: check-in and check-out, direct bookings, room moves, an auto-generated confirmation voucher, night audit, and 17 management reports with line-by-line tax breakdown, in Arabic and English.',
+            ar: 'مكتب استقبال فندقي متكامل في ملف واحد: تسجيل الدخول والخروج، الحجوزات المباشرة، نقل الغرف، إصدار قسائم التأكيد، الإقفال الليلي، و17 تقريراً إدارياً مع تفصيل ضريبي بالعربية والإنجليزية.'
+          },
+          link: GITHUB_URL,
+          linkKey: 'viewOnGithub'
+        },
+        {
+          id: 'egypt-gaps',
+          category: 'research',
+          title: { en: 'Egypt industrial gaps research', ar: 'بحث الفجوات الصناعية في مصر' },
+          stack: 'Python',
+          badge: { en: 'Research', ar: 'بحث وبيانات' },
+          desc: {
+            en: 'An evidence base on Egypt’s import dependence, substitution capacity and export opportunity: 39,153 rows of UN Comtrade data for 2020-2024, every figure carrying its source id, reference year and confidence level, feeding a policy paper.',
+            ar: 'قاعدة بيانات تحليلية للاعتماد على الواردات وفرص الإحلال والتصدير في مصر: 39,153 صفاً من بيانات UN Comtrade للفترة 2020-2024، مع توثيق المصدر والسنة ومستوى الثقة لكل رقم.'
+          },
+          link: GITHUB_URL,
+          linkKey: 'viewOnGithub'
+        },
+        {
+          id: 'aegis',
+          category: 'ai',
+          title: { en: 'AEGIS-Evidence', ar: 'AEGIS-Evidence' },
+          stack: 'JavaScript',
+          badge: { en: 'MIT', ar: 'رخصة MIT' },
+          desc: {
+            en: 'Cryptographic execution receipts for AI agents: every tool call emits an ECDSA P-256 signed receipt, the receipts hash-chain, and one altered character breaks verification at that exact step. Open spec, zero dependencies, live verifier.',
+            ar: 'إيصالات تنفيذ مشفّرة لوكلاء الذكاء الاصطناعي: كل استدعاء أداة ينتج إيصالاً موقعاً بـ ECDSA P-256 ومترابطاً بسلسلة تجزئة، وأي تعديل لحرف واحد يكسر التحقق فوراً عند تلك الخطوة.'
+          },
+          link: GITHUB_URL,
+          linkKey: 'viewOnGithub'
+        },
+        {
+          id: 'zforge',
+          category: 'ai',
+          title: { en: 'ZForge', ar: 'ZForge' },
+          stack: 'JavaScript / Node',
+          badge: { en: 'Proof of concept', ar: 'إثبات مفهوم' },
+          desc: {
+            en: 'An engineering platform that turns a plain request into a reviewable plan, runs bounded work in a workspace, and returns an inspectable result, using GitHub Actions as the runner so it needs no paid API or always-on server.',
+            ar: 'منصة هندسية تحوّل الطلب النصي إلى خطة قابلة للمراجعة وتنفذ العمل داخل مساحة معزولة باستخدام GitHub Actions دون الحاجة لخادم دائم أو واجهات مدفوعة.'
+          },
+          link: GITHUB_URL,
+          linkKey: 'viewOnGithub'
+        },
+        {
+          id: 'zubair-lab',
+          category: 'research',
+          title: { en: 'Zubair Engineering Lab', ar: 'مختبر زبير الهندسي' },
+          stack: 'Python',
+          badge: { en: '8 work samples', ar: '8 نماذج عمل' },
+          desc: {
+            en: 'A portfolio control plane: eight reproducible work samples with source, synthetic fixtures and acceptance tests, plus a capability map that separates proven, partly proven and untested work.',
+            ar: 'منصة تنظيم وتوثيق للأعمال: ثمانية نماذج قابلة لإعادة الإنتاج مع الكود المصدري والبيانات التجريبية واختبارات القبول، وخريطة قدرات تفصل بين المُثبت والمُختبر جزئياً.'
+          },
+          link: ZUBAIR_LAB_URL,
+          linkKey: 'viewRepo'
+        },
+        {
+          id: 'arabic-excel',
+          category: 'business',
+          title: { en: 'Arabic Excel systems', ar: 'أنظمة إكسل عربية (RTL)' },
+          stack: 'Python / Excel',
+          badge: { en: '5 systems', ar: '5 أنظمة' },
+          desc: {
+            en: 'Five complete Arabic right-to-left Excel systems for local businesses: school administration, attendance, payroll, sales and inventory, generated with openpyxl, with KPI dashboards and formulas re-checked by LibreOffice in CI.',
+            ar: 'خمسة أنظمة Excel عربية متكاملة من اليمين لليسار للشركات المحلية: إدارة المدارس، الحضور، الرواتب، المبيعات، والمخزون، مع لوحات مؤشرات ومعادلات مُتحقق منها آلياً عبر LibreOffice.'
+          },
+          link: GITHUB_URL,
+          linkKey: 'viewOnGithub'
+        }
+      ];
+
+      const productCategories = [
+        { id: 'all', en: 'All (16)', ar: 'الكل (16)' },
+        { id: 'micro', en: 'Micro-Tools · $39', ar: 'أدوات مصغّرة · $39' },
+        { id: 'pack', en: 'Flagship Packs', ar: 'الحزم الرئيسية' }
+      ];
+
+      const products = [
+        { id: '01', type: 'micro', name: { en: 'Redact', ar: 'Redact' }, sub: { en: 'offline PII redactor', ar: 'إخفاء البيانات الشخصية أوفلاين' }, price: '$39' },
+        { id: '02', type: 'micro', name: { en: 'Dupe', ar: 'Dupe' }, sub: { en: 'CRM duplicate finder', ar: 'كشف السجلات المكررة في CRM' }, price: '$39' },
+        { id: '03', type: 'micro', name: { en: 'Vector', ar: 'Vector' }, sub: { en: 'vector database sizing and cost', ar: 'حساب حجم وتكلفة قواعد Vector' }, price: '$39' },
+        { id: '04', type: 'micro', name: { en: 'Exit', ar: 'Exit' }, sub: { en: 'offboarding access revocation checklist', ar: 'قائمة سحب الصلاحيات عند إنهاء الخدمة' }, price: '$39' },
+        { id: '05', type: 'micro', name: { en: 'Actions', ar: 'Actions' }, sub: { en: 'meeting notes to action items', ar: 'تحويل محاضر الاجتماعات لمهام تنفيذية' }, price: '$39' },
+        { id: '06', type: 'micro', name: { en: 'Manifest', ar: 'Manifest' }, sub: { en: 'Kubernetes YAML security linter', ar: 'فاحص أمان ملفات Kubernetes YAML' }, price: '$39' },
+        { id: '07', type: 'micro', name: { en: 'Idle', ar: 'Idle' }, sub: { en: 'cloud waste finder', ar: 'كاشف الموارد السحابية المهدرة' }, price: '$39' },
+        { id: '08', type: 'micro', name: { en: 'Match', ar: 'Match' }, sub: { en: 'invoice and purchase order checker', ar: 'مطابقة الفواتير وأوامر الشراء' }, price: '$39' },
+        { id: '09', type: 'micro', name: { en: 'Drift', ar: 'Drift' }, sub: { en: 'schema drift detector', ar: 'كاشف انحراف هياكل البيانات (Schema)' }, price: '$39' },
+        { id: '10', type: 'micro', name: { en: 'Sprawl', ar: 'Sprawl' }, sub: { en: 'SaaS subscription audit', ar: 'تدقيق اشتراكات SaaS' }, price: '$39' },
+        { id: 'P1', type: 'pack', name: { en: 'ZOPAIR Digital Shield', ar: 'ZOPAIR Digital Shield' }, sub: { en: 'offline file encryptor', ar: 'تشفير الملفات أوفلاين' }, price: '$100' },
+        { id: 'P2', type: 'pack', name: { en: 'Separate Ledgers', ar: 'Separate Ledgers' }, sub: { en: 'budget and profit pack', ar: 'حزمة الميزانية وحساب الأرباح' }, price: '$100' },
+        { id: 'P3', type: 'pack', name: { en: 'Mizan sales analyzer (EN)', ar: 'Mizan sales analyzer (إنجليزي)' }, sub: { en: 'sales intelligence edition', ar: 'إصدار تحليل المبيعات بالإنجليزية' }, price: '$100' },
+        { id: 'P4', type: 'pack', name: { en: 'ميزان - نظام تحليل أرباح المتاجر', ar: 'ميزان - نظام تحليل أرباح المتاجر' }, sub: { en: 'Arabic e-commerce edition', ar: 'نظام تحليل أرباح المتاجر بالعربية' }, price: '$100' },
+        { id: 'P5', type: 'pack', name: { en: 'AEGIS Evidence Enterprise', ar: 'AEGIS Evidence - المؤسسات' }, sub: { en: 'enterprise audit and governance pack', ar: 'حزمة التدقيق والحوكمة للمؤسسات' }, price: '$149' },
+        { id: 'P6', type: 'pack', name: { en: 'AEGIS Evidence Starter', ar: 'AEGIS Evidence - المبتدئين' }, sub: { en: 'starter compliance pack', ar: 'حزمة الامتثال الأساسية' }, price: '$29' }
+      ];
+
+      const contacts = [
+        { label: { en: 'WhatsApp', ar: 'واتساب' }, value: { en: 'Message me directly', ar: 'راسلني مباشرة' }, raw: '+20 127 831 0493', href: 'https://wa.me/201278310493', icon: 'msg', copy: false },
+        { label: { en: 'Email', ar: 'البريد الرئيسي' }, value: 'zopairaly@gmail.com', raw: 'zopairaly@gmail.com', href: 'mailto:zopairaly@gmail.com', icon: 'mail', copy: true, ltr: true },
+        { label: { en: 'Email, second', ar: 'البريد الاحتياطي' }, value: 'alyzopairaly@gmail.com', raw: 'alyzopairaly@gmail.com', href: 'mailto:alyzopairaly@gmail.com', icon: 'mail', copy: true, ltr: true },
+        { label: { en: 'Phone', ar: 'الهاتف' }, value: '+20 127 831 0493', raw: '+20 127 831 0493', href: 'tel:+201278310493', icon: 'phone', copy: true, ltr: true },
+        { label: { en: 'GitHub', ar: 'GitHub' }, value: 'github.com/zopair', raw: GITHUB_URL, href: GITHUB_URL, icon: 'gh', copy: true, ltr: true },
+        { label: { en: 'LinkedIn', ar: 'لينكدإن' }, value: 'in/aly-zopair', raw: 'https://www.linkedin.com/in/aly-zopair', href: 'https://www.linkedin.com/in/aly-zopair', icon: 'in', copy: true, ltr: true },
+        { label: { en: 'Gumroad store', ar: 'متجر Gumroad' }, value: 'zopair.gumroad.com', raw: GUMROAD_URL, href: GUMROAD_URL, icon: 'bag', copy: true, ltr: true },
+        { label: { en: 'Portfolio Gallery', ar: 'معرض الأعمال' }, value: 'sites.google.com/view/alyzopair-portfolio', raw: PORTFOLIO_URL, href: PORTFOLIO_URL, icon: 'globe', copy: true, ltr: true },
+        { label: { en: 'Himalayas Profile', ar: 'ملف Himalayas' }, value: 'himalayas.app/@alyzopair', raw: HIMALAYAS_URL, href: HIMALAYAS_URL, icon: 'briefcase', copy: true, ltr: true },
+        { label: { en: 'X', ar: 'منصة X' }, value: '@AZopair', raw: 'https://x.com/AZopair', href: 'https://x.com/AZopair', icon: 'x', copy: true, ltr: true }
+      ];
+
+      const icons = {
+        msg: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+        mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+        phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+        in: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+        gh: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
+        bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+        briefcase: '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+        x: '<path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/>'
+      };
+
+      let state = {
+        lang: 'en',
+        theme: 'dark',
+        workFilter: 'all',
+        productFilter: 'all',
+        search: ''
+      };
+
+      try {
+        const savedTheme = localStorage.getItem('az_card_theme');
+        const savedLang = localStorage.getItem('az_card_lang');
+        if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+        if (savedLang === 'en' || savedLang === 'ar') state.lang = savedLang;
+      } catch (e) {}
+
+      function t(key) {
+        return (i18n[state.lang] && i18n[state.lang][key]) || i18n.en[key] || key;
+      }
+
+      function updateEgyptClock() {
+        const el = document.getElementById('localClock');
+        if (!el) return;
+        try {
+          const fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Africa/Cairo',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          el.textContent = 'Ismailia · ' + fmt.format(new Date());
+        } catch (e) {
+          el.textContent = 'Ismailia · UTC+2';
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function downloadVCard() {
+        const vcf = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Zopair;Aly Hussein;;;',
+          'FN:Aly Hussein Zopair',
+          'TITLE:Independent Software Developer — Custom Systems & Offline Tools',
+          'TEL;TYPE=CELL,VOICE:+201278310493',
+          'EMAIL;TYPE=INTERNET,PREF:zopairaly@gmail.com',
+          'EMAIL;TYPE=INTERNET:alyzopairaly@gmail.com',
+          'ADR;TYPE=WORK:;;Ismailia;;;Ismailia;Egypt',
+          'URL:' + CARD_URL,
+          'URL;TYPE=GitHub:' + GITHUB_URL,
+          'URL;TYPE=Lab:' + ZUBAIR_LAB_URL,
+          'URL;TYPE=LinkedIn:https://www.linkedin.com/in/aly-zopair',
+          'URL;TYPE=Gumroad:' + GUMROAD_URL,
+          'URL;TYPE=Portfolio:' + PORTFOLIO_URL,
+          'URL;TYPE=Himalayas:' + HIMALAYAS_URL,
+          'NOTE:Zero-server, offline-first custom systems and automation tools.',
+          'END:VCARD'
+        ].join('\r\n');
+
+        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Aly_Zopair.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(t('vcfSaved'));
+      }
+
+      function renderQR(containerId, size) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = '';
+        if (typeof window.qrcode === 'function') {
+          try {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(CARD_URL);
+            qr.make();
+            el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0 });
+            const svg = el.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('width', size);
+              svg.setAttribute('height', size);
+              svg.style.width = size + 'px';
+              svg.style.height = size + 'px';
+            }
+            return;
+          } catch (e) {}
+        }
+        el.innerHTML = '<div style="font-size:11px;color:#0b162c;font-family:monospace;text-align:center;line-height:1.3;">' + CARD_URL.replace('https://', '') + '</div>';
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const icon = document.getElementById('themeIcon');
+        if (state.theme === 'dark') {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      function applyLang() {
+        const isAr = state.lang === 'ar';
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        document.getElementById('langLabel').textContent = isAr ? 'EN' : 'عربي';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          el.textContent = t(k);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          el.setAttribute('placeholder', t(k));
+        });
+        renderWorkFilters();
+        renderWork();
+        renderProductFilters();
+        renderProducts();
+        renderContacts();
+      }
+
+      function bindSpotlights() {
+        document.querySelectorAll('.spotlight').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            el.style.setProperty('--mx', x.toFixed(1) + '%');
+            el.style.setProperty('--my', y.toFixed(1) + '%');
+          });
+        });
+      }
+
+      function renderWorkFilters() {
+        const container = document.getElementById('workFilters');
+        container.innerHTML = workCategories.map((c) => {
+          const active = state.workFilter === c.id ? 'active' : '';
+          return '<button type="button" class="chip ' + active + '" data-cat="' + c.id + '">' + c[state.lang] + '</button>';
+        }).join('');
+        container.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.workFilter = btn.getAttribute('data-cat');
+            renderWorkFilters();
+            renderWork();
+          });
+        });
+      }
+
+      function renderWork() {
+        const grid = document.getElementById('workGrid');
+        const list = state.workFilter === 'all'
+          ? workItems
+          : workItems.filter((w) => w.category === state.workFilter);
+
+        grid.innerHTML = list.map((w) => {
+          const arrow = state.lang === 'ar' ? '↖' : '↗';
+          return (
+            '<article class="card spotlight">' +
+              '<div>' +
+                '<div class="card-badges">' +
+                  '<span class="badge">' + w.stack + '</span>' +
+                  '<span class="badge badge-emerald">' + w.badge[state.lang] + '</span>' +
+                '</div>' +
+                '<h3 class="card-title">' + w.title[state.lang] + '</h3>' +
+                '<p class="card-desc">' + w.desc[state.lang] + '</p>' +
+              '</div>' +
+              '<div class="card-footer">' +
+                '<a class="text-link" href="' + w.link + '" target="_blank" rel="noopener">' + t(w.linkKey) + ' ' + arrow + '</a>' +
+                '<a class="text-link" style="color:var(--text-dim);font-weight:500;" href="' + PORTFOLIO_URL + '" target="_blank" rel="noopener">' + t('ctaPortfolio') + '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+        bindSpotlights();
+      }
+
+      function renderProductFilters() {
+        const container = document.getElementById('productFilters');
+        container.innerHTML = productCategories.map((c) => {
+          const active = state.productFilter === c.id ? 'active' : '';
+          return '<button type="button" class="chip ' + active + '" data-cat="' + c.id + '">' + c[state.lang] + '</button>';
+        }).join('');
+        container.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.productFilter = btn.getAttribute('data-cat');
+            renderProductFilters();
+            renderProducts();
+          });
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        const q = state.search.trim().toLowerCase();
+        const list = products.filter((p) => {
+          if (state.productFilter !== 'all' && p.type !== state.productFilter) return false;
+          if (!q) return true;
+          return (
+            p.id.toLowerCase().includes(q) ||
+            p.name.en.toLowerCase().includes(q) ||
+            p.name.ar.toLowerCase().includes(q) ||
+            p.sub.en.toLowerCase().includes(q) ||
+            p.sub.ar.toLowerCase().includes(q)
+          );
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state">' + t('noResults') + '</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map((p) => {
+          const isPack = p.type === 'pack';
+          const numClass = isPack ? 'product-num flagship' : 'product-num';
+          const itemClass = isPack ? 'product-item flagship-item spotlight' : 'product-item spotlight';
+          return (
+            '<a class="' + itemClass + '" href="' + GUMROAD_URL + '" target="_blank" rel="noopener">' +
+              '<div class="product-info">' +
+                '<span class="' + numClass + '">' + p.id + '</span>' +
+                '<div class="product-text">' +
+                  '<div class="product-name">' + p.name[state.lang] + '</div>' +
+                  '<div class="product-sub">' + p.sub[state.lang] + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="price-tag" dir="ltr">' + p.price + '</span>' +
+            '</a>'
+          );
+        }).join('');
+        bindSpotlights();
+      }
+
+      function renderContacts() {
+        const grid = document.getElementById('contactGrid');
+        grid.innerHTML = contacts.map((c, idx) => {
+          const val = typeof c.value === 'string' ? c.value : c.value[state.lang];
+          const dirAttr = c.ltr ? ' dir="ltr"' : '';
+          const copyBtn = c.copy
+            ? '<button type="button" class="mini-copy" data-copy-idx="' + idx + '" aria-label="Copy ' + val + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+              '</button>'
+            : '';
+          return (
+            '<div class="contact-card spotlight">' +
+              '<a class="contact-main" href="' + c.href + '" target="_blank" rel="noopener">' +
+                '<span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icons[c.icon] + '</svg></span>' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div class="contact-label">' + c.label[state.lang] + '</div>' +
+                  '<div class="contact-value"' + dirAttr + '>' + val + '</div>' +
+                '</div>' +
+              '</a>' +
+              copyBtn +
+            '</div>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-copy-idx]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const item = contacts[Number(btn.getAttribute('data-copy-idx'))];
+            if (item) copyText(item.raw, t('copiedItem') + item.raw);
+          });
+        });
+        bindSpotlights();
+      }
+
+      // Wire controls
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('az_card_theme', state.theme); } catch (e) {}
+        applyTheme();
+      });
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        try { localStorage.setItem('az_card_lang', state.lang); } catch (e) {}
+        applyLang();
+      });
+
+      document.getElementById('productSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      ['saveVcfBtn', 'saveVcfBtn2', 'modalSaveBtn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', downloadVCard);
+      });
+
+      ['copyLinkBtn', 'copyLinkBtn2'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => copyText(CARD_URL, t('copiedLink')));
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // Modal
+      const modal = document.getElementById('cardModal');
+      const flipCard = document.getElementById('flipCard');
+      document.getElementById('cardModalBtn').addEventListener('click', () => {
+        modal.classList.add('open');
+        renderQR('qrModal', 80);
+      });
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+      document.getElementById('flipScene').addEventListener('click', () => flipCard.classList.toggle('flipped'));
+      document.getElementById('flipBtn').addEventListener('click', () => flipCard.classList.toggle('flipped'));
+
+      // Active pill highlight
+      document.querySelectorAll('.nav-pill, .top-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          const href = link.getAttribute('href');
+          document.querySelectorAll('.nav-pill, .top-nav-link').forEach((el) => {
+            el.classList.toggle('active', el.getAttribute('href') === href);
+          });
+        });
+      });
+
+      // Init
+      applyTheme();
+      applyLang();
+      renderQR('qrMain', 140);
+      updateEgyptClock();
+      setInterval(updateEgyptClock, 30000);
+      bindSpotlights();
+    })();
+  </script>
+
+</body></html>
